@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSICO-ESPECTRO XL | Psicologia Quotidiana, 160 Personagens &amp; "Se fosses..."</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tipografia: Plus Jakarta Sans & Fraunces -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        serif: ['"Fraunces"', 'Georgia', 'serif']
+                    },
+                    colors: {
+                        paper: '#07070b',
+                        surface: '#101018',
+                        surfaceelev: '#161622',
+                        ink: '#F8FAFC',
+                        coral: '#f43f5e',
+                        amberaccent: '#f59e0b',
+                        tealaccent: '#06b6d4',
+                        violetaccent: '#8b5cf6'
+                    },
+                    keyframes: {
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'translateY(12px) scale(0.985)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' }
+                        },
+                        slideNext: {
+                            '0%': { opacity: '0', transform: 'translateX(26px) scale(0.988)' },
+                            '100%': { opacity: '1', transform: 'translateX(0) scale(1)' }
+                        },
+                        slidePrev: {
+                            '0%': { opacity: '0', transform: 'translateX(-26px) scale(0.988)' },
+                            '100%': { opacity: '1', transform: 'translateX(0) scale(1)' }
+                        },
+                        staggerUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '0.88' },
+                            '50%': { transform: 'scale(1.08)', opacity: '1' }
+                        }
+                    },
+                    animation: {
+                        'pop-in': 'popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                        'slide-next': 'slideNext 0.32s cubic-bezier(0.22, 1, 0.36, 1) both',
+                        'slide-prev': 'slidePrev 0.32s cubic-bezier(0.22, 1, 0.36, 1) both',
+                        'stagger-up': 'staggerUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) both',
+                        'pulse-glow': 'pulseGlow 1.5s ease-in-out infinite'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Fundo preto (#07070b) com detalhes em violeta (#8b5cf6), ciano (#06b6d4), âmbar (#f59e0b) e coral (#f43f5e) */
+        body {
+            background-color: #07070b;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(244, 63, 94, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 76% 88%, rgba(6, 182, 212, 0.14) 0%, transparent 44%),
+                radial-gradient(circle at 22% 84%, rgba(245, 158, 11, 0.11) 0%, transparent 40%);
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        .paper-card {
+            background: linear-gradient(155deg, #161622 0%, #101018 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .interactive-card {
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+        .interactive-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(244, 63, 94, 0.52);
+            box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(139, 92, 246, 0.3);
+        }
+        .interactive-card:active {
+            transform: scale(0.982);
+        }
+
+        /* Oculta suavemente qualquer <img> que não tenha imagem carregada no ambiente */
+        .media-hidden-clean {
+            display: none !important;
+        }
+
+        .pillar-fill {
+            transition: width 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .choice-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+        }
+        .choice-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(244, 63, 94, 0.58);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.88);
+        }
+        .choice-btn.is-selected-impulse {
+            transform: scale(0.962);
+            border-color: rgba(244, 63, 94, 0.88);
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.34);
+        }
+        .card-impulse {
+            animation: cardImpulse 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes cardImpulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(0.985); }
+            100% { transform: scale(1); }
+        }
+        .ripple-wave {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.48) 0%, rgba(139, 92, 246, 0.25) 60%, transparent 100%);
+            transform: scale(0);
+            animation: rippleExpand 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            pointer-events: none;
+        }
+        @keyframes rippleExpand {
+            0% { transform: scale(0); opacity: 0.85; }
+            100% { transform: scale(3.6); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-[#f43f5e] selection:text-white">
+
+    <!-- ==================== CABEÇALHO ==================== -->
+    <header class="sticky top-0 z-30 bg-[#07070b]/92 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Marca -->
+            <button type="button" data-action="go-home" class="flex items-center gap-2.5 text-left group cursor-pointer">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#f43f5e] via-[#8b5cf6] to-[#06b6d4] text-white flex items-center justify-center font-serif font-extrabold text-xl shadow-md group-hover:rotate-3 transition-transform">
+                    Ψ
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-serif font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">PSICO-ESPECTRO</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-[#f59e0b]/20 text-amber-300 border border-[#f59e0b]/40 text-[11px] font-extrabold">XL</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">
+                        3 modos • 5 pilares • <span id="hdr-char-total">160</span> personagens • <span id="hdr-se-total">350</span> "Se fosses..."
+                    </p>
+                </div>
+            </button>
+
+            <!-- Ações do Cabeçalho -->
+            <div class="flex items-center gap-2">
+                <button id="btn-toggle-sound" type="button" data-action="toggle-sound" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-[#161622] hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-bold text-slate-100 transition-colors cursor-pointer" title="Ativar ou desativar som discreto">
+                    <span id="sound-icon">🔇</span>
+                    <span id="sound-label" class="hidden sm:inline">Som off</span>
+                </button>
+                <button type="button" data-action="open-catalog" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-[#161622] hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-bold text-slate-100 transition-colors cursor-pointer">
+                    <span>🎭 Catálogo</span>
+                    <span id="hdr-char-badge" class="px-2 py-0.5 rounded-full bg-[#f43f5e] text-white text-[11px] font-extrabold">160</span>
+                </button>
+                <button type="button" data-action="go-home" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-[#101018] hover:bg-white/12 border border-white/10 text-xs sm:text-sm font-bold text-slate-200 transition-colors cursor-pointer">
+                    <span>↻ Menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10">
+
+        <!-- ==================== 1. ECRÃ INICIAL ==================== -->
+        <section id="view-home" class="space-y-9">
+            <div class="text-center max-w-2xl mx-auto space-y-4 animate-stagger-up" style="animation-delay: 40ms;">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101018] border border-white/15 text-xs font-bold text-slate-200">
+                    <span class="w-2 h-2 rounded-full bg-[#06b6d4]"></span>
+                    <span>Psicologia quotidiana • Imagens reais da web • Progresso automático</span>
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
+                    Descobre o teu <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#f43f5e] via-[#8b5cf6] to-[#06b6d4]">espectro psicológico</span> e quem serias na vida real e na ficção.
+                </h1>
+
+                <p class="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed">
+                    Responde a afirmações quotidianas sobre curiosidade, emoções, energia social, estrutura e assertividade. No final vês o teu perfil geral, o <strong>personagem mais parecido entre 160 opções</strong> e o que serias em <strong>música, frase, lugar, comida e animal</strong>.
+                </p>
+
+                <!-- Botões Principais -->
+                <div class="pt-1 flex flex-col items-center gap-2.5">
+                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        <button id="btn-primary-start" type="button" data-action="start-selected" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#f43f5e] to-[#e11d48] hover:brightness-110 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-[#f43f5e]/25 transition-all flex items-center gap-2 cursor-pointer">
+                            <span id="btn-primary-start-label">▶ Começar Teste</span>
+                            <span id="home-selected-len-pill" class="px-2 py-0.5 rounded-lg bg-black/30 text-xs font-extrabold">120</span>
+                        </button>
+
+                        <button type="button" data-action="preview-demo-result" class="px-5 py-3.5 rounded-2xl bg-[#8b5cf6]/20 hover:bg-[#8b5cf6]/30 border border-[#8b5cf6]/50 text-violet-100 font-extrabold text-sm sm:text-base transition-all flex items-center gap-2 cursor-pointer">
+                            <span>✨ Ver Exemplo de Resultado</span>
+                        </button>
+
+                        <button id="btn-resume-progress" type="button" data-action="resume-progress" class="hidden px-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-sm transition-all flex items-center gap-2 cursor-pointer">
+                            <span>⏯ Continuar</span>
+                            <span id="resume-badge" class="px-2 py-0.5 rounded-lg bg-black/25 text-xs font-extrabold">0/30</span>
+                        </button>
+
+                        <button id="btn-restart-progress" type="button" data-action="restart-saved-mode" class="hidden px-4 py-3.5 rounded-2xl bg-[#f59e0b]/18 hover:bg-[#f59e0b]/28 border border-[#f59e0b]/40 text-amber-200 font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                            ↺ Recomeçar
+                        </button>
+
+                        <button id="btn-clear-progress" type="button" data-action="clear-progress" class="hidden px-4 py-3.5 rounded-2xl bg-[#161622] hover:bg-[#f43f5e]/20 border border-white/15 text-slate-200 hover:text-rose-200 font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                            🗑 Limpar Progresso
+                        </button>
+                    </div>
+                    <p id="saved-progress-caption" class="hidden text-xs font-semibold text-emerald-300"></p>
+                </div>
+            </div>
+
+            <!-- Seletor de Comprimento -->
+            <div class="max-w-4xl mx-auto space-y-3 animate-stagger-up" style="animation-delay: 100ms;">
+                <div class="flex items-center justify-between px-1">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Escolhe a extensão do teste</span>
+                    <span id="active-length-label" class="text-xs font-extrabold text-[#fb7185]">Selecionado: Grande — Recomendado: 120 (120 perguntas)</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Rápido: 30 -->
+                    <div id="len-card-30" data-action="select-length" data-length="30" class="paper-card interactive-card rounded-3xl p-6 flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full bg-[#06b6d4]/15 text-cyan-300 border border-[#06b6d4]/40 text-xs font-extrabold">⚡ RÁPIDO: 30</span>
+                                <span class="text-xs font-extrabold text-slate-400">30 perguntas</span>
+                            </div>
+                            <h2 class="font-serif text-2xl font-bold text-white mb-2">Rápido: 30</h2>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                                30 afirmações diretas (6 por pilar) para uma leitura rápida e objetiva do teu estilo.
+                            </p>
+                        </div>
+                        <button type="button" data-action="start-quiz" data-length="30" class="w-full py-3 px-4 rounded-2xl bg-[#161622] hover:bg-white/15 border border-white/15 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Começar Rápido: 30</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+
+                    <!-- Médio: 60 -->
+                    <div id="len-card-60" data-action="select-length" data-length="60" class="paper-card interactive-card rounded-3xl p-6 flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full bg-[#8b5cf6]/20 text-violet-200 border border-[#8b5cf6]/40 text-xs font-extrabold">🧩 MÉDIO: 60</span>
+                                <span class="text-xs font-extrabold text-slate-400">60 perguntas</span>
+                            </div>
+                            <h2 class="font-serif text-2xl font-bold text-white mb-2">Médio: 60</h2>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                                60 situações variadas (12 por pilar) com mais nuances do dia a dia e das relações.
+                            </p>
+                        </div>
+                        <button type="button" data-action="start-quiz" data-length="60" class="w-full py-3 px-4 rounded-2xl bg-[#8b5cf6]/20 hover:bg-[#8b5cf6]/30 border-2 border-[#8b5cf6]/65 text-violet-100 font-extrabold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Começar Médio: 60</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+
+                    <!-- Grande — Recomendado: 120 -->
+                    <div id="len-card-120" data-action="select-length" data-length="120" class="paper-card interactive-card rounded-3xl p-6 flex flex-col justify-between border-2 border-[#f43f5e] relative cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-full bg-[#f43f5e] text-white text-[11px] font-extrabold">★ GRANDE — RECOMENDADO: 120</span>
+                                <span class="text-xs font-extrabold text-[#fb7185]">120 perguntas</span>
+                            </div>
+                            <h2 class="font-serif text-2xl font-bold text-white mb-2">Grande — Recomendado: 120</h2>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                                120 afirmações de psicologia quotidiana (24 por pilar) para uma análise completa e detalhada.
+                            </p>
+                        </div>
+                        <button type="button" data-action="start-quiz" data-length="120" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#f43f5e] to-[#e11d48] hover:brightness-110 text-white font-extrabold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Começar Grande — Recomendado: 120</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Os 5 Pilares -->
+            <div class="max-w-4xl mx-auto space-y-4 animate-stagger-up" style="animation-delay: 200ms;">
+                <div class="text-center">
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Os 5 pilares de psicologia quotidiana</h3>
+                    <p class="text-xs sm:text-sm text-slate-400">Como reages, sentes, convives, organizas e decides em situações reais</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="paper-card rounded-2xl p-4 interactive-card">
+                        <div class="text-xl mb-1">🧭</div>
+                        <h4 class="font-bold text-sm text-white">Curiosidade &amp; Abertura</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Explorar novas ideias e experiências vs. manter rotinas estáveis.</p>
+                    </div>
+                    <div class="paper-card rounded-2xl p-4 interactive-card">
+                        <div class="text-xl mb-1">🫶</div>
+                        <h4 class="font-bold text-sm text-white">Empatia &amp; Emoções</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Captar climas afetivos e empatia vs. objetividade serena.</p>
+                    </div>
+                    <div class="paper-card rounded-2xl p-4 interactive-card">
+                        <div class="text-xl mb-1">🔋</div>
+                        <h4 class="font-bold text-sm text-white">Energia Social</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Ganhar ritmo em convívio vs. recarregar no sossego.</p>
+                    </div>
+                    <div class="paper-card rounded-2xl p-4 interactive-card">
+                        <div class="text-xl mb-1">📋</div>
+                        <h4 class="font-bold text-sm text-white">Estrutura &amp; Foco</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Planear e cumprir prazos vs. improvisar com flexibilidade.</p>
+                    </div>
+                    <div class="paper-card rounded-2xl p-4 interactive-card">
+                        <div class="text-xl mb-1">⚡</div>
+                        <h4 class="font-bold text-sm text-white">Assertividade</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Tomar iniciativa e falar claro vs. ponderar com calma.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Faixa de Destaque -->
+            <div class="max-w-4xl mx-auto paper-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 animate-stagger-up" style="animation-delay: 280ms;">
+                <div class="flex items-center gap-3.5">
+                    <div id="home-avatars" class="flex -space-x-2 flex-shrink-0"></div>
+                    <div>
+                        <h4 class="font-serif font-bold text-base sm:text-lg text-white">160 personagens + <span id="home-se-count">350</span> opções "Se fosses..."</h4>
+                        <p class="text-xs text-slate-400">Figuras reais e personagens de ficção com imagens da Wikimedia Commons/Wikipedia, além de música, frase, lugar, comida e animal.</p>
+                    </div>
+                </div>
+                <button type="button" data-action="open-catalog" class="px-4 py-2.5 rounded-2xl bg-[#f59e0b]/20 hover:bg-[#f59e0b]/30 border border-[#f59e0b]/40 text-amber-200 font-extrabold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    Explorar personagens →
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 1B. SEQUÊNCIA DE REVELAÇÃO / SUSPENSE ==================== -->
+        <section id="view-suspense" class="hidden max-w-xl mx-auto py-8 animate-pop-in">
+            <div class="paper-card rounded-3xl p-7 sm:p-10 text-center space-y-6">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-[#8b5cf6]/20 border border-[#8b5cf6]/45 flex items-center justify-center text-4xl animate-pulse-glow">
+                    ✨
+                </div>
+                <div class="space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#8b5cf6]/20 text-violet-200 border border-[#8b5cf6]/40 text-[11px] font-extrabold uppercase tracking-wider">
+                        A calcular o teu resultado
+                    </span>
+                    <h2 id="suspense-step-title" class="font-serif text-2xl sm:text-3xl font-bold text-white">
+                        A descodificar os teus padrões...
+                    </h2>
+                    <p id="suspense-step-sub" class="text-xs sm:text-sm text-slate-400">
+                        A cruzar os 5 pilares e a coerência das tuas respostas.
+                    </p>
+                </div>
+                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                    <div id="suspense-bar" class="h-full bg-gradient-to-r from-[#f43f5e] via-[#f59e0b] to-[#06b6d4] rounded-full transition-all duration-500" style="width: 34%"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-[11px] font-bold text-slate-300">
+                    <div id="suspense-pill-1" class="py-2 px-2 rounded-xl bg-[#f59e0b]/15 border border-[#f59e0b]/40 text-amber-200">1. Descodificar padrões</div>
+                    <div id="suspense-pill-2" class="py-2 px-2 rounded-xl bg-white/5 border border-transparent">2. Cruzar 5 pilares</div>
+                    <div id="suspense-pill-3" class="py-2 px-2 rounded-xl bg-white/5 border border-transparent">3. Revelar espectro</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. QUESTIONÁRIO ==================== -->
+        <section id="view-quiz" class="hidden max-w-2xl mx-auto space-y-5">
+            <!-- Progresso -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+                    <span id="quiz-pillar-badge" class="px-3 py-1 rounded-full bg-[#161622] border border-white/15 text-slate-100">
+                        Pilar: Curiosidade &amp; Abertura
+                    </span>
+                    <span class="text-slate-300">
+                        Pergunta <span id="quiz-num" class="text-white font-extrabold">1</span> de <span id="quiz-denom" class="font-extrabold">120</span>
+                        (<span id="quiz-pct" class="text-[#fb7185] font-extrabold">0%</span>)
+                    </span>
+                </div>
+                <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#f43f5e] via-[#8b5cf6] to-[#06b6d4] rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Cartão da Pergunta -->
+            <div id="quiz-card" class="paper-card rounded-3xl p-6 sm:p-9 animate-slide-next space-y-6">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="quiz-context" class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-cyan-200 bg-[#06b6d4]/15 border border-[#06b6d4]/35 px-2.5 py-0.5 rounded-lg">
+                            Situação do dia a dia
+                        </span>
+                        <span class="text-[11px] font-bold text-emerald-300">💾 Guardado automaticamente</span>
+                    </div>
+                    <h2 id="quiz-question" class="font-serif text-xl sm:text-2xl md:text-[26px] font-bold text-white leading-snug">
+                        A carregar pergunta...
+                    </h2>
+                </div>
+
+                <!-- 5 Escalas de Resposta (1 a 5) -->
+                <div id="quiz-choices" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Controlos Inferiores -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs sm:text-sm">
+                <button id="btn-prev-q" type="button" data-action="prev-question" class="px-3.5 py-2 rounded-xl font-bold text-slate-200 hover:text-white hover:bg-white/10 border border-white/12 disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer">
+                    ← Anterior
+                </button>
+
+                <div class="flex items-center gap-2">
+                    <button type="button" data-action="random-fill" class="px-3.5 py-2 rounded-xl font-bold bg-[#f59e0b]/20 hover:bg-[#f59e0b]/30 border border-[#f59e0b]/40 text-amber-200 text-xs transition-colors cursor-pointer">
+                        🎲 Preencher Aleatório
+                    </button>
+                    <button type="button" data-action="go-home" class="px-3.5 py-2 rounded-xl font-semibold text-slate-400 hover:text-[#fb7185] transition-colors cursor-pointer">
+                        Guardar e sair
+                    </button>
+                </div>
+            </div>
+
+            <p class="text-center text-[11px] text-slate-500">
+                Atalhos: teclas <kbd class="px-1.5 py-0.5 bg-[#161622] border border-white/15 rounded font-bold text-slate-200">1</kbd> a <kbd class="px-1.5 py-0.5 bg-[#161622] border border-white/15 rounded font-bold text-slate-200">5</kbd> respondem, e <kbd class="px-1.5 py-0.5 bg-[#161622] border border-white/15 rounded font-bold text-slate-200">←</kbd> / <kbd class="px-1.5 py-0.5 bg-[#161622] border border-white/15 rounded font-bold text-slate-200">→</kbd> navegam.
+            </p>
+        </section>
+
+        <!-- ==================== 3. ECRÃ DE RESULTADOS DETALHADO ==================== -->
+        <section id="view-results" class="hidden space-y-7">
+            <!-- Barra de Topo -->
+            <div class="paper-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 animate-stagger-up" style="animation-delay: 40ms;">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#06b6d4]"></span>
+                    <span id="res-mode-text" class="text-xs sm:text-sm font-extrabold text-white">Resultado calculado</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-action="start-selected" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#f43f5e] to-[#e11d48] hover:brightness-110 text-white text-xs sm:text-sm font-extrabold transition-all cursor-pointer">
+                        🎯 Calcular o Meu Resultado
+                    </button>
+                    <button id="btn-copy-summary" type="button" data-action="copy-summary" class="px-4 py-2 rounded-xl bg-[#161622] hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer">
+                        📋 Copiar Resumo
+                    </button>
+                    <button type="button" data-action="open-catalog" class="px-3.5 py-2 rounded-xl bg-[#161622] hover:bg-white/15 border border-white/15 text-slate-100 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                        🎭 Catálogo (160)
+                    </button>
+                    <button type="button" data-action="go-home" class="px-3.5 py-2 rounded-xl bg-[#101018] hover:bg-white/12 border border-white/10 text-slate-200 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                        ↻ Menu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Perfil Global de Personalidade -->
+            <div class="paper-card rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#1b1436] via-[#101018] to-[#26101d] animate-stagger-up space-y-4" style="animation-delay: 90ms;">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8b5cf6]/20 text-violet-200 border border-[#8b5cf6]/40 text-[11px] font-extrabold uppercase w-fit">
+                        ✦ Perfil Geral de Personalidade
+                    </span>
+                    <span id="res-profile-code" class="text-xs font-extrabold text-cyan-300">Espectro Quotidiano</span>
+                </div>
+                <h2 id="res-profile-title" class="font-serif text-2xl sm:text-4xl font-extrabold text-white">
+                    Título do Perfil
+                </h2>
+                <p id="res-profile-summary" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    Resumo geral do perfil...
+                </p>
+                <p id="res-profile-deep" class="text-xs sm:text-sm text-slate-300/90 leading-relaxed pt-3 border-t border-white/10">
+                    Leitura aprofundada...
+                </p>
+            </div>
+
+            <!-- #1 Personagem Mais Parecido -->
+            <div class="paper-card rounded-3xl p-6 sm:p-8 animate-stagger-up" style="animation-delay: 150ms;">
+                <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                    <div class="flex flex-col items-center flex-shrink-0">
+                        <div id="res-hero-portrait" class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl overflow-hidden border-2 border-white/20 bg-[#161622] shadow-lg flex items-center justify-center"></div>
+                        <span id="res-hero-compat" class="mt-2.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 text-xs font-extrabold">
+                            94% compatível
+                        </span>
+                    </div>
+
+                    <div class="text-center md:text-left flex-grow space-y-3">
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#f59e0b]/20 text-amber-200 border border-[#f59e0b]/40 text-[11px] font-extrabold uppercase">
+                                🏆 Personagem #1 mais parecido
+                            </span>
+                            <span id="res-hero-meta" class="px-2.5 py-0.5 rounded-full bg-[#161622] text-slate-300 border border-white/10 text-[11px] font-bold">
+                                Real • Literatura
+                            </span>
+                        </div>
+
+                        <h1 id="res-hero-name" class="font-serif text-3xl sm:text-4xl font-extrabold text-white">
+                            Nome
+                        </h1>
+
+                        <p id="res-hero-tag" class="text-sm sm:text-base font-bold text-[#fb7185]">
+                            Etiqueta
+                        </p>
+
+                        <p id="res-hero-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Descrição
+                        </p>
+
+                        <p id="res-hero-match-reason" class="text-xs sm:text-sm text-cyan-200/90 bg-[#06b6d4]/10 border border-[#06b6d4]/30 rounded-2xl px-3.5 py-2.5">
+                            Motivo da afinidade...
+                        </p>
+
+                        <div id="res-hero-traits" class="flex flex-wrap justify-center md:justify-start gap-1.5 pt-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top 5 Personagens -->
+            <div class="paper-card rounded-3xl p-6 sm:p-8 space-y-4 animate-stagger-up" style="animation-delay: 220ms;">
+                <div>
+                    <h2 class="font-serif text-2xl font-bold text-white">Top 5 personagens mais alinhados</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">Clica em qualquer cartão para ver a ficha completa e os 5 pilares do personagem</p>
+                </div>
+                <div id="res-top5" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"></div>
+            </div>
+
+            <!-- Secção Dinâmica "Se fosses..." -->
+            <div class="paper-card rounded-3xl p-6 sm:p-8 space-y-5 animate-stagger-up" style="animation-delay: 290ms;">
+                <div class="space-y-1">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#8b5cf6]/20 text-violet-200 border border-[#8b5cf6]/40 text-[11px] font-extrabold uppercase">
+                        ✨ <span id="res-se-total-badge">350 opções em 5 categorias</span>
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Se fosses…</h2>
+                    <p id="res-pattern-note" class="text-xs sm:text-sm text-slate-400"></p>
+                </div>
+
+                <!-- Abas de Filtro -->
+                <div id="se-tabs" class="flex items-center gap-2 flex-wrap">
+                    <button type="button" data-action="se-tab" data-tab="all" class="se-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-[#f43f5e] text-white cursor-pointer">Tudo (5)</button>
+                    <button type="button" data-action="se-tab" data-tab="music" class="se-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#161622] hover:bg-white/15 border border-white/15 text-slate-200 cursor-pointer">🎵 Música</button>
+                    <button type="button" data-action="se-tab" data-tab="phrase" class="se-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#161622] hover:bg-white/15 border border-white/15 text-slate-200 cursor-pointer">💬 Frase</button>
+                    <button type="button" data-action="se-tab" data-tab="place" class="se-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#161622] hover:bg-white/15 border border-white/15 text-slate-200 cursor-pointer">📍 Lugar</button>
+                    <button type="button" data-action="se-tab" data-tab="food" class="se-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#161622] hover:bg-white/15 border border-white/15 text-slate-200 cursor-pointer">🍽️ Comida</button>
+                    <button type="button" data-action="se-tab" data-tab="animal" class="se-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#161622] hover:bg-white/15 border border-white/15 text-slate-200 cursor-pointer">🐾 Animal</button>
+                </div>
+
+                <!-- Cartões "Se fosses..." -->
+                <div id="res-se-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- 5 Pilares & Leitura Psicológica Quotidiana -->
+            <div class="paper-card rounded-3xl p-6 sm:p-8 space-y-6 animate-stagger-up" style="animation-delay: 360ms;">
+                <div>
+                    <h2 class="font-serif text-2xl font-bold text-white">Os 5 pilares e leitura quotidiana</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">Pontuação de 0 a 100 em cada dimensão com leitura prática no dia a dia</p>
+                </div>
+
+                <div id="res-pillars" class="space-y-4"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                    <div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/25 p-4 space-y-1">
+                        <h3 class="text-xs font-extrabold uppercase text-emerald-300">✦ Força do estilo</h3>
+                        <p id="read-strength" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                    </div>
+                    <div class="rounded-2xl bg-[#f59e0b]/10 border border-[#f59e0b]/30 p-4 space-y-1">
+                        <h3 class="text-xs font-extrabold uppercase text-amber-300">✦ Ponto de atenção</h3>
+                        <p id="read-watchout" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                    </div>
+                    <div class="rounded-2xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/30 p-4 space-y-1">
+                        <h3 class="text-xs font-extrabold uppercase text-violet-300">✦ Padrão de respostas</h3>
+                        <p id="read-pattern" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL: CATÁLOGO DE PERSONAGENS ==================== -->
+    <div id="modal-catalog" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+        <div class="max-w-5xl mx-auto bg-[#07070b] rounded-3xl border border-white/15 shadow-2xl overflow-hidden my-3 animate-pop-in">
+            <div class="p-4 sm:p-6 bg-[#101018] border-b border-white/10 space-y-4 sticky top-0 z-20">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Catálogo Completo (<span id="cat-count-title">160</span> personagens)</h3>
+                        <p class="text-xs text-slate-400">Pesquisa por nome, obra/área ou traço e clica para ver a ficha completa</p>
+                    </div>
+                    <button type="button" data-action="close-catalog" class="w-9 h-9 rounded-xl bg-[#161622] hover:bg-white/15 text-white font-bold flex items-center justify-center cursor-pointer">
+                        ✕
+                    </button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input id="cat-search" type="search" placeholder="Pesquisar (ex: Fernando Pessoa, Amália, Ronaldo, Saramago, Tony Stark, Gandalf)..." class="flex-grow px-4 py-2.5 rounded-2xl bg-[#07070b] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#f43f5e]">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" data-action="cat-filter" data-filter="all" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#f43f5e] text-white cursor-pointer">Todos (<span id="cnt-all">160</span>)</button>
+                        <button type="button" data-action="cat-filter" data-filter="real" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#161622] hover:bg-white/15 text-slate-200 cursor-pointer">Reais (<span id="cnt-real">0</span>)</button>
+                        <button type="button" data-action="cat-filter" data-filter="fiction" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#161622] hover:bg-white/15 text-slate-200 cursor-pointer">Ficção (<span id="cnt-fiction">0</span>)</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cat-grid" class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-h-[72vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: DETALHE DE PERSONAGEM ==================== -->
+    <div id="modal-detail" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="max-w-lg w-full bg-[#101018] rounded-3xl border border-white/15 shadow-2xl p-6 sm:p-7 relative animate-pop-in">
+            <button type="button" data-action="close-detail" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-[#161622] hover:bg-white/15 text-white font-bold flex items-center justify-center cursor-pointer">
+                ✕
+            </button>
+            <div id="detail-body" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MENSAGEM VISUAL (SEM ALERT) ==================== -->
+    <div id="status-banner" class="fixed bottom-4 right-4 z-50 hidden">
+        <div class="px-4 py-3 rounded-2xl bg-[#161622] border border-white/15 text-white text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2">
+            <span class="text-[#06b6d4]">✓</span>
+            <span id="status-banner-msg">Pronto</span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'psico_espectro_xl_progress_v8';
+
+            /**
+             * 1. OS 5 PILARES DE PSICOLOGIA QUOTIDIANA
+             */
+            const PILLARS = [
+                {
+                    id: 'abertura',
+                    label: 'Curiosidade & Abertura',
+                    low: 'Rotina & Segurança',
+                    high: 'Exploração & Novidade',
+                    color: '#8b5cf6',
+                    highNote: 'Gostas de explorar caminhos novos, cruzar ideias e experimentar antes de fechar opinião.',
+                    lowNote: 'Valorizas consistência, rituais de confiança e aprofundar o que já faz sentido.',
+                    midNote: 'Equilibras curiosidade pontual com o conforto de rotinas conhecidas.'
+                },
+                {
+                    id: 'empatia',
+                    label: 'Empatia & Emoções',
+                    low: 'Lógica & Distância',
+                    high: 'Sintonia & Afeto',
+                    color: '#f43f5e',
+                    highNote: 'Captas depressa o tom emocional das conversas e cuidas da ligação humana.',
+                    lowNote: 'Manténs leitura objetiva e distanciada mesmo quando o clima fica mais tenso.',
+                    midNote: 'Alternas entre escuta sensível e análise prática conforme a situação.'
+                },
+                {
+                    id: 'energia',
+                    label: 'Energia Social',
+                    low: 'Sossego & Reserva',
+                    high: 'Convívio & Partilha',
+                    color: '#f59e0b',
+                    highNote: 'Ganhas ritmo na troca com outras pessoas, conversas e ambientes vivos.',
+                    lowNote: 'Recarregas melhor no sossego, em conversas calmas ou no teu próprio espaço.',
+                    midNote: 'Ajustas o convívio ao teu nível de energia e ao tipo de encontro.'
+                },
+                {
+                    id: 'estrutura',
+                    label: 'Estrutura & Foco',
+                    low: 'Improviso & Fluxo',
+                    high: 'Plano & Consistência',
+                    color: '#06b6d4',
+                    highNote: 'Avanças com método, prazos claros e continuidade no que começas.',
+                    lowNote: 'Preferes flexibilidade, adaptação no momento e fluir sem amarras rígidas.',
+                    midNote: 'Combinas organização básica com margem para ajustar o plano.'
+                },
+                {
+                    id: 'assertividade',
+                    label: 'Assertividade',
+                    low: 'Calma & Ponderação',
+                    high: 'Iniciativa & Firmeza',
+                    color: '#a78bfa',
+                    highNote: 'Tomas a frente quando é preciso, dizes o que pensas com clareza e marcas limites.',
+                    lowNote: 'Observas e ponderas com calma antes de avançar ou tomar posição.',
+                    midNote: 'Mostras firmeza nos temas importantes e escuta tranquila noutros.'
+                }
+            ];
+
+            const SCALE_OPTIONS = [
+                { value: 1, label: 'Discordo totalmente', short: '1' },
+                { value: 2, label: 'Discordo', short: '2' },
+                { value: 3, label: 'Neutro / depende', short: '3' },
+                { value: 4, label: 'Concordo', short: '4' },
+                { value: 5, label: 'Concordo totalmente', short: '5' }
+            ];
+
+            /**
+             * 2. BANCO DE 120 PERGUNTAS (24 POR PILAR; 30 = 6/pilar, 60 = 12/pilar, 120 = 24/pilar)
+             */
+            const QUESTION_BANK_BY_PILLAR = {
+                abertura: [
+                    { dir: 1, ctx: 'Escolhas do dia a dia', q: 'Quando vou a um sítio novo, costumo pedir algo que nunca provei só para descobrir como é.' },
+                    { dir: -1, ctx: 'Hábitos pessoais', q: 'Quando encontro uma rotina, playlist ou método que funciona bem, prefiro manter o que já conheço.' },
+                    { dir: 1, ctx: 'Conversas e ideias', q: 'Gosto de imaginar hipóteses e cenários diferentes sobre o futuro ou sobre como as coisas podiam ser.' },
+                    { dir: -1, ctx: 'Previsibilidade', q: 'Sinto-me mais confortável quando sei o que esperar do que quando tudo muda de repente.' },
+                    { dir: 1, ctx: 'Curiosidade livre', q: 'Costumo pesquisar temas aleatórios só porque me despertaram curiosidade naquele momento.' },
+                    { dir: -1, ctx: 'Clássicos', q: 'As formas tradicionais de fazer certas coisas costumam ter valor real e não precisam de ser mudadas à força.' },
+                    { dir: 1, ctx: 'Cultura e estilos', q: 'Acho graça em misturar referências, estilos ou áreas diferentes em vez de ficar só num registo.' },
+                    { dir: -1, ctx: 'Zona segura', q: 'Ter um espaço e hábitos familiares dá-me estabilidade sem me sentir limitado.' },
+                    { dir: 1, ctx: 'Outros pontos de vista', q: 'Acho interessante ouvir alguém que pensa de forma oposta à minha para tentar entender o raciocínio.' },
+                    { dir: -1, ctx: 'Ideias práticas', q: 'Por vezes conversas demasiado abstratas cansam-me; prefiro assuntos concretos do dia a dia.' },
+                    { dir: 1, ctx: 'Passeios e rotas', q: 'Num passeio sem pressa, virar numa rua secundária sem destino fixo costuma render boas descobertas.' },
+                    { dir: -1, ctx: 'Rituais estáveis', q: 'Repetir pequenos rituais — como o mesmo café ou o mesmo horário — ajuda-me a começar o dia bem.' },
+                    { dir: 1, ctx: 'Melhorar processos', q: 'Quando faço algo repetitivo, costumo pensar se não existe um jeito mais criativo de resolver aquilo.' },
+                    { dir: -1, ctx: 'Modas passageiras', q: 'Costumo olhar com calma para novidades do momento antes de aderir só porque toda a gente fala nisso.' },
+                    { dir: 1, ctx: 'Histórias e arte', q: 'Sinto-me atraído por histórias, filmes ou músicas que deixam espaço para interpretar.' },
+                    { dir: -1, ctx: 'Linguagem direta', q: 'Prefiro que me digam as coisas de forma literal e objetiva do que por grandes metáforas.' },
+                    { dir: 1, ctx: 'Mudar de rumo', q: 'Se um interesse deixa de fazer sentido para mim, não tenho receio de experimentar outra coisa.' },
+                    { dir: -1, ctx: 'Levar até ao fim', q: 'Valorizo mais aperfeiçoar um caminho conhecido do que começar dez experiências novas.' },
+                    { dir: 1, ctx: 'Imaginação ativa', q: 'A minha mente cria facilmente ideias e cenários novos mesmo em momentos banais.' },
+                    { dir: -1, ctx: 'Pés assentes', q: 'Prefiro melhorar o que já existe a andar sempre à procura da próxima grande novidade.' },
+                    { dir: 1, ctx: 'Aprender tentando', q: 'Errar numa tentativa nova ensina-me mais do que acertar sempre no mesmo registo.' },
+                    { dir: -1, ctx: 'Adaptação a mudanças', q: 'Quando o ambiente muda muito depressa, preciso de algum tempo para me reajustar.' },
+                    { dir: 1, ctx: 'Pontes entre temas', q: 'Costumo ligar ideias de áreas distintas — como desporto, música, ciência ou psicologia.' },
+                    { dir: -1, ctx: 'Critério próprio', q: 'Não sinto necessidade de testar tudo o que aparece; sei o que combina comigo.' }
+                ],
+                empatia: [
+                    { dir: 1, ctx: 'Clima entre pessoas', q: 'Reparo facilmente quando alguém diz que está bem mas o tom de voz ou o olhar dizem outra coisa.' },
+                    { dir: -1, ctx: 'Cabeça fria', q: 'Perante um problema sério, consigo separar os factos das emoções com bastante facilidade.' },
+                    { dir: 1, ctx: 'Sensibilidade ao outro', q: 'Fico genuinamente tocado quando vejo alguém a passar por uma fase difícil ou a esforçar-se muito.' },
+                    { dir: -1, ctx: 'Críticas', q: 'Se recebo uma observação direta mas justa, consigo ouvi-la sem levar logo para o lado pessoal.' },
+                    { dir: 1, ctx: 'Apoio próximo', q: 'Quando alguém desabafa comigo, a minha primeira reação é acolher e tentar sentir o que está a passar.' },
+                    { dir: -1, ctx: 'Decisões racionais', q: 'Acho que decidir guiado apenas por emoções muitas vezes complica mais do que ajuda.' },
+                    { dir: 1, ctx: 'Ambiente do grupo', q: 'Num grupo, sinto depressa quando o clima pesa ou quando alguém está a ficar deslocado.' },
+                    { dir: -1, ctx: 'Filtro emocional', q: 'Não absorvo facilmente o mau humor ou a ansiedade das pessoas à minha volta.' },
+                    { dir: 1, ctx: 'Gestos pequenos', q: 'Pequenos gestos de cuidado — ou pequenas faltas de consideração — marcam-me bastante.' },
+                    { dir: -1, ctx: 'Sob tensão', q: 'Em momentos difíceis, prefiro uma postura objetiva e prática a reações muito emocionais.' },
+                    { dir: 1, ctx: 'Compreensão', q: 'Mesmo quando alguém falha comigo, muitas vezes tento perceber o que estava por trás daquela atitude.' },
+                    { dir: -1, ctx: 'Limites afetivos', q: 'Acredito que cada pessoa deve lidar com as suas próprias emoções sem sobrecarregar os outros.' },
+                    { dir: 1, ctx: 'Escuta atenta', q: 'Quando alguém fala comigo a sério, faço questão de ouvir com atenção real.' },
+                    { dir: -1, ctx: 'Humor distanciado', q: 'Lido melhor com situações tensas com alguma ironia ou distância do que com grandes desabafos.' },
+                    { dir: 1, ctx: 'Cuidado prático', q: 'Costumo notar necessidades simples de quem está comigo antes mesmo de me pedirem.' },
+                    { dir: -1, ctx: 'Objetividade', q: 'Em debates ou negociações, manter a emoção de lado ajuda-me a ver o assunto com clareza.' },
+                    { dir: 1, ctx: 'Conversas com fundo', q: 'Conversas puramente superficiais cansam-me; gosto de entender o que move as pessoas.' },
+                    { dir: -1, ctx: 'Não remoer', q: 'Se alguém responde de forma seca num dia mau, raramente fico horas a matutar nisso.' },
+                    { dir: 1, ctx: 'Memória afetiva', q: 'Lembro-me de detalhes simples que fazem bem às pessoas de quem gosto.' },
+                    { dir: -1, ctx: 'Foco na tarefa', q: 'Em equipa, dou mais peso a resolver bem a tarefa do que a gerir susceptibilidades.' },
+                    { dir: 1, ctx: 'Sintonia afetiva', q: 'O estado de espírito de quem me é próximo influencia bastante o meu próprio dia.' },
+                    { dir: -1, ctx: 'Contenção', q: 'Raramente deixo que as minhas emoções transbordem à frente de outras pessoas.' },
+                    { dir: 1, ctx: 'Confiança', q: 'As pessoas costumam dizer que sentem abertura para falar comigo sobre coisas pessoais.' },
+                    { dir: -1, ctx: 'Realismo frio', q: 'Prefiro olhar para os factos crus do que suavizar a realidade com emoção.' }
+                ],
+                energia: [
+                    { dir: 1, ctx: 'Convívios', q: 'Estar com pessoas animadas ou conhecer gente nova costuma dar-me energia.' },
+                    { dir: -1, ctx: 'Recarregar bateria', q: 'Depois de passar várias horas em convívio, preciso de um tempo sozinho para recuperar.' },
+                    { dir: 1, ctx: 'Em grupo', q: 'Num grupo, costumo puxar conversa, lançar ideias ou ajudar a manter o ritmo.' },
+                    { dir: -1, ctx: 'Mensagens vs. encontros', q: 'Muitas vezes prefiro resolver tudo por mensagem curta do que numa chamada ou saída longa.' },
+                    { dir: 1, ctx: 'Dias em casa', q: 'Passar o dia inteiro sem falar com ninguém ao vivo costuma deixar-me parado demais.' },
+                    { dir: -1, ctx: 'Ambientes cheios', q: 'Em espaços com muita gente e barulho, sinto-me melhor a observar do que no centro das atenções.' },
+                    { dir: 1, ctx: 'Quebrar o gelo', q: 'Acho natural falar com pessoas novas numa fila, aula, trabalho ou evento.' },
+                    { dir: -1, ctx: 'Círculo próximo', q: 'Prefiro conversas calmas com poucas pessoas a andar sempre de roda em roda.' },
+                    { dir: 1, ctx: 'Pensar a falar', q: 'Muitas vezes organizo melhor as minhas ideias quando estou a conversar em voz alta com alguém.' },
+                    { dir: -1, ctx: 'Espaço reservado', q: 'Gosto de guardar boa parte dos meus pensamentos e planos só para mim.' },
+                    { dir: 1, ctx: 'Trabalhar junto', q: 'Estudar ou trabalhar acompanhado costuma dar-me mais pique do que estar isolado.' },
+                    { dir: -1, ctx: 'Pausas silenciosas', q: 'Não sinto necessidade de preencher cada silêncio numa conversa.' },
+                    { dir: 1, ctx: 'Convites ao fim do dia', q: 'Quando surge um convite com amigos ao fim do dia, costumo alinhar com facilidade.' },
+                    { dir: -1, ctx: 'Cansaço social', q: 'Mesmo gostando das pessoas, conversar durante muitas horas seguidas acaba por me esgotar.' },
+                    { dir: 1, ctx: 'Partilha rápida', q: 'Quando acontece algo engraçado ou curioso, apetece-me logo contar a alguém.' },
+                    { dir: -1, ctx: 'Ritmo próprio', q: 'Produzo melhor quando posso avançar sozinho ao meu ritmo, sem interrupções.' },
+                    { dir: 1, ctx: 'Presença animada', q: 'Costumo trazer movimento e boa disposição quando chego a um encontro.' },
+                    { dir: -1, ctx: 'Sem aviso prévio', q: 'Planos sociais decididos à última hora muitas vezes não me apetecem.' },
+                    { dir: 1, ctx: 'Conhecer meios variados', q: 'Gosto de cruzar com pessoas de contextos diferentes e trocar experiências.' },
+                    { dir: -1, ctx: 'Refúgio diário', q: 'Ter um canto calmo onde ninguém me pede nada é essencial para o meu equilíbrio.' },
+                    { dir: 1, ctx: 'Conversas longas', q: 'Uma boa conversa pode esticar-se horas a fio sem eu dar pelo tempo passar.' },
+                    { dir: -1, ctx: 'Abrir devagar', q: 'Demoro algum tempo a mostrar o meu lado mais espontâneo até ganhar confiança.' },
+                    { dir: 1, ctx: 'Viver junto', q: 'As boas experiências sabem-me ainda melhor quando as partilho com alguém.' },
+                    { dir: -1, ctx: 'Fim de semana a solo', q: 'Consigo passar um fim de semana inteiro sozinho a ler, jogar ou descansar sem dar por falta de companhia.' }
+                ],
+                estrutura: [
+                    { dir: 1, ctx: 'Prazos e entregas', q: 'Gosto de adiantar as coisas para não andar a correr em cima do prazo.' },
+                    { dir: -1, ctx: 'Horários e planos', q: 'Horários rígidos e planos fechados deixam-me mais preso; prefiro ajustar conforme o momento.' },
+                    { dir: 1, ctx: 'Organização', q: 'Consigo concentrar-me muito melhor quando o meu espaço e tarefas estão organizados.' },
+                    { dir: -1, ctx: 'Adiar tarefas', q: 'Admito que empurro algumas tarefas até sentir aquele aperto final que me faz acelerar.' },
+                    { dir: 1, ctx: 'Compromissos', q: 'Se assumo um compromisso ou prometo fazer algo, faço questão de cumprir.' },
+                    { dir: -1, ctx: 'Mudar de plano', q: 'Se surge uma oportunidade boa de repente, deixo facilmente o plano inicial de lado.' },
+                    { dir: 1, ctx: 'Passos claros', q: 'Dividir algo grande em etapas simples ajuda-me a avançar sem confusão.' },
+                    { dir: -1, ctx: 'Desordem funcional', q: 'A minha volta pode parecer bagunçada, mas eu sei onde estão as coisas importantes.' },
+                    { dir: 1, ctx: 'Pontualidade', q: 'Chegar atrasado ou deixar coisas a meio incomoda-me bastante.' },
+                    { dir: -1, ctx: 'Improviso', q: 'Quando o plano falha a meio, adapto-me bem sem stressar por ter mudado.' },
+                    { dir: 1, ctx: 'Hábito diário', q: 'Pequenos passos constantes todos os dias dão mais resultado do que grandes arranques soltos.' },
+                    { dir: -1, ctx: 'Ondas de energia', q: 'O meu rendimento funciona mais por ondas de inspiração do que por relógio fixo.' },
+                    { dir: 1, ctx: 'Rever detalhes', q: 'Antes de fechar ou enviar algo importante, costumo rever para evitar falhas bobas.' },
+                    { dir: -1, ctx: 'Deixar em aberto', q: 'Às vezes prefiro deixar algumas coisas em aberto para ver como correm naturalmente.' },
+                    { dir: 1, ctx: 'Preparar a véspera', q: 'Deixar as coisas preparadas na noite anterior torna o dia seguinte mais leve.' },
+                    { dir: -1, ctx: 'Burocracia', q: 'Preencher papéis, gerir detalhes formais ou seguir regras miúdas tira-me a paciência.' },
+                    { dir: 1, ctx: 'Responsabilidade', q: 'Quando fico responsável por algo, sinto o dever de fazer bem feito.' },
+                    { dir: -1, ctx: 'Distração criativa', q: 'Começo uma coisa e facilmente sou puxado por outra que me chama a atenção na hora.' },
+                    { dir: 1, ctx: 'Controlo prático', q: 'Gosto de ter noção clara dos meus prazos, gastos e obrigações do dia a dia.' },
+                    { dir: -1, ctx: 'Viver o agora', q: 'Planear tudo com demasiada antecedência tira parte da graça do momento.' },
+                    { dir: 1, ctx: 'Fechar ciclos', q: 'Fico incomodado quando deixo tarefas importantes penduradas durante muito tempo.' },
+                    { dir: -1, ctx: 'Flexibilidade', q: 'Não me custa adiar algo que não é urgente se surgir algo mais interessante agora.' },
+                    { dir: 1, ctx: 'Método simples', q: 'Ter um sistema simples de organização dá-me tranquilidade nos dias cheios.' },
+                    { dir: -1, ctx: 'Desenrascanço', q: 'Muitas vezes resolvo bem as coisas no improviso quando não tinha plano nenhum.' }
+                ],
+                assertividade: [
+                    { dir: 1, ctx: 'Falar claro', q: 'Quando algo não está bem ou não é justo, costumo dizer de forma clara em vez de engolir.' },
+                    { dir: -1, ctx: 'Pesar escolhas', q: 'Antes de tomar uma decisão importante, prefiro analisar prós e contras com calma.' },
+                    { dir: 1, ctx: 'Tomar a frente', q: 'Quando ninguém avança num grupo, muitas vezes sou eu a dar o primeiro passo.' },
+                    { dir: -1, ctx: 'Dizer que não', q: 'Às vezes demoro mais do que devia a dizer que não para evitar atrito.' },
+                    { dir: 1, ctx: 'Arriscar', q: 'Prefiro tentar e arriscar do que ficar na dúvida a pensar no que poderia ter sido.' },
+                    { dir: -1, ctx: 'Prudência', q: 'Costumo olhar bem para o terreno antes de dar um passo maior.' },
+                    { dir: 1, ctx: 'Manter posição', q: 'Se acredito numa ideia ou num limite meu, mantenho-me firme mesmo que discordem.' },
+                    { dir: -1, ctx: 'Evitar atrito', q: 'Em discussões tensas, muitas vezes prefiro baixar o tom ou ceder em coisas pequenas.' },
+                    { dir: 1, ctx: 'Decidir depressa', q: 'Não costumo ficar meses a matutar numa escolha; quando vejo caminho, avanço.' },
+                    { dir: -1, ctx: 'Pedir tempo', q: 'Quando me pressionam para decidir rápido, prefiro pedir tempo para pensar bem.' },
+                    { dir: 1, ctx: 'Pedir o que preciso', q: 'Se preciso de ajuda, espaço ou condições melhores, costumo pedir diretamente.' },
+                    { dir: -1, ctx: 'Baixo perfil', q: 'Não sinto necessidade de me pôr na linha da frente quando não é preciso.' },
+                    { dir: 1, ctx: 'Orientar o grupo', q: 'Em momentos de confusão, assumo facilmente a iniciativa para organizar o próximo passo.' },
+                    { dir: -1, ctx: 'Questionar certezas', q: 'Duvidar e rever as minhas próprias certezas faz parte do meu jeito de não ir às cegas.' },
+                    { dir: 1, ctx: 'Conversa franca', q: 'Prefiro falar abertamente do que deixar mal-entendidos a crescer.' },
+                    { dir: -1, ctx: 'Esperar a hora certa', q: 'Acho que certas coisas correm melhor quando não se força antes da hora.' },
+                    { dir: 1, ctx: 'Avançar apesar do frio', q: 'Mesmo com algum receio, consigo avançar quando sinto que a escolha vale a pena.' },
+                    { dir: -1, ctx: 'Ceder sem drama', q: 'Se não toca nos meus valores principais, não me importo de deixar os outros escolher.' },
+                    { dir: 1, ctx: 'Marcar limites', q: 'Quando alguém passa do meu tempo ou espaço, consigo travar com clareza.' },
+                    { dir: -1, ctx: 'Apoiar nos bastidores', q: 'Sinto-me mais à vontade a contribuir em silêncio do que a puxar atenções.' },
+                    { dir: 1, ctx: 'Testar já', q: 'Mais vale testar uma ideia imperfeita hoje do que esperar por condições perfeitas.' },
+                    { dir: -1, ctx: 'Medir palavras', q: 'Penso bastante no efeito das minhas palavras antes de as dizer.' },
+                    { dir: 1, ctx: 'Firmeza serena', q: 'Quando o assunto é importante, consigo falar com firmeza sem perder a compostura.' },
+                    { dir: -1, ctx: 'Calma na espera', q: 'Consigo esperar com paciência até ter mais clareza antes de comprometer-me.' }
+                ]
+            };
+
+            function buildAll120Questions() {
+                const list = [];
+                let id = 1;
+                PILLARS.forEach((p) => {
+                    const items = QUESTION_BANK_BY_PILLAR[p.id];
+                    items.forEach((item, idx) => {
+                        const tier = idx < 6 ? 1 : (idx < 12 ? 2 : 3);
+                        list.push({
+                            id: id++,
+                            pillar: p.id,
+                            dir: item.dir,
+                            ctx: item.ctx,
+                            text: item.q,
+                            tier
+                        });
+                    });
+                });
+                return list;
+            }
+
+            const QUESTIONS = buildAll120Questions();
+
+            /**
+             * 3. RESOLUÇÃO DE IMAGENS REAIS VIA WIKIMEDIA COMMONS / WIKIPEDIA
+             * - Mapeamento direto de ficheiros da Wikimedia Commons (`Special:FilePath` / `upload.wikimedia.org`).
+             * - Pesquisa automática nas APIs da Wikipedia / Wikimedia Commons com encadeamento de candidatos.
+             * - Verificação `onload` e `onerror`, ocultando suavemente com `media-hidden-clean` se falhar no ambiente.
+             */
+            const DIRECT_COMMONS_FILES = {
+                fernando_pessoa: 'https://upload.wikimedia.org/wikipedia/commons/3/34/Fernando_Pessoa_1912.jpg',
+                amalia_rodrigues: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Amalia_Rodrigues_1956.jpg/320px-Amalia_Rodrigues_1956.jpg',
+                cristiano_ronaldo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cristiano_Ronaldo_2018.jpg/320px-Cristiano_Ronaldo_2018.jpg',
+                jose_saramago: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Jos%C3%A9_Saramago_2005.jpg/320px-Jos%C3%A9_Saramago_2005.jpg',
+                sophia_mello_breyner: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Sophia_de_Mello_Breyner_Andresen.jpg/320px-Sophia_de_Mello_Breyner_Andresen.jpg',
+                marie_curie: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/Marie_Curie_c._1920s.jpg',
+                frida_kahlo: 'https://upload.wikimedia.org/wikipedia/commons/0/06/Frida_Kahlo%2C_by_Guillermo_Kahlo.jpg',
+                albert_einstein: 'https://upload.wikimedia.org/wikipedia/commons/d/d3/Albert_Einstein_head.jpg',
+                carl_sagan: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Carl_Sagan_Planetary_Society.JPG/320px-Carl_Sagan_Planetary_Society.JPG',
+                nelson_mandela: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Nelson_Mandela_1994.jpg/320px-Nelson_Mandela_1994.jpg',
+                maya_angelou: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Maya_Angelou_by_Allan_Warren.jpg/320px-Maya_Angelou_by_Allan_Warren.jpg',
+                rosa_parks: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Rosaparks.jpg/320px-Rosaparks.jpg',
+                malala: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Malala_Yousafzai_2015.jpg/320px-Malala_Yousafzai_2015.jpg',
+                nikola_tesla: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/N.Tesla.JPG/320px-N.Tesla.JPG',
+                charles_darwin: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Charles_Darwin_seated_by_Julia_Margaret_Cameron%2C_1868.jpg/320px-Charles_Darwin_seated_by_Julia_Margaret_Cameron%2C_1868.jpg',
+                mozart: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Wolfgang-amadeus-mozart_1.jpg/320px-Wolfgang-amadeus-mozart_1.jpg',
+                tony_stark: 'https://upload.wikimedia.org/wikipedia/commons/9/94/Robert_Downey_Jr_2014_Comic_Con_%28cropped%29.jpg',
+                sherlock_holmes: 'https://upload.wikimedia.org/wikipedia/commons/e/e4/Sherlock_Holmes_Portrait_Paget.jpg',
+                gandalf: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gandalf-TJ-drawing.jpg?width=320'
+            };
+
+            const WIKI_TITLES = {
+                fernando_pessoa: 'Fernando Pessoa',
+                amalia_rodrigues: 'Amália Rodrigues',
+                cristiano_ronaldo: 'Cristiano Ronaldo',
+                jose_saramago: 'José Saramago',
+                sophia_mello_breyner: 'Sophia de Mello Breyner Andresen',
+                marie_curie: 'Marie Curie',
+                frida_kahlo: 'Frida Kahlo',
+                albert_einstein: 'Albert Einstein',
+                carl_sagan: 'Carl Sagan',
+                nelson_mandela: 'Nelson Mandela',
+                maya_angelou: 'Maya Angelou',
+                rosa_parks: 'Rosa Parks',
+                malala: 'Malala Yousafzai',
+                nikola_tesla: 'Nikola Tesla',
+                charles_darwin: 'Charles Darwin',
+                mozart: 'Wolfgang Amadeus Mozart',
+                hermione_granger: 'Hermione Granger',
+                luffy: 'Monkey D. Luffy',
+                wednesday_addams: 'Wednesday Addams',
+                tony_stark: 'Iron Man',
+                peter_parker: 'Spider-Man',
+                sherlock_holmes: 'Sherlock Holmes',
+                gandalf: 'Gandalf',
+                samwise_gamgee: 'Samwise Gamgee',
+                ted_lasso: 'Ted Lasso',
+                frieren: 'Frieren',
+                batman: 'Batman',
+                aang: 'Aang'
+            };
+
+            const mediaCache = new Map();
+            const mediaSubscribers = new Set();
+
+            function subscribeMedia(fn) {
+                mediaSubscribers.add(fn);
+            }
+
+            function notifyMediaUpdated() {
+                mediaSubscribers.forEach((fn) => {
+                    try { fn(); } catch (_) {}
+                });
+            }
+
+            function slugKey(str) {
+                return String(str || '')
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/[^a-z0-9]+/g, '_')
+                    .replace(/^_|_$/g, '');
+            }
+
+            /**
+             * Pesquisa na API da Wikipedia / Wikimedia Commons e encadeia candidatos por prioridade.
+             */
+            function resolveWikiCommonsImage(cacheKey, searchTerm) {
+                if (!searchTerm) return '';
+                if (mediaCache.has(cacheKey)) return mediaCache.get(cacheKey);
+
+                const directFilePath = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(searchTerm).trim().replace(/\s+/g, '_'))}.jpg?width=320`;
+                mediaCache.set(cacheKey, '');
+
+                const encodedTitle = encodeURIComponent(String(searchTerm).trim());
+                const enSummary = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodedTitle}`;
+                const ptSummary = `https://pt.wikipedia.org/api/rest_v1/page/summary/${encodedTitle}`;
+                const commonsApi = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(searchTerm + ' filetype:bitmap')}&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth=320&format=json&origin=*`;
+
+                const setCandidate = (url) => {
+                    if (!url || typeof url !== 'string') return false;
+                    const clean = url.trim();
+                    if (!/^https?:\/\//i.test(clean)) return false;
+                    if (mediaCache.get(cacheKey) !== clean) {
+                        mediaCache.set(cacheKey, clean);
+                        notifyMediaUpdated();
+                    }
+                    return true;
+                };
+
+                const candidates = [enSummary, ptSummary, commonsApi];
+                candidates.reduce((chain, endpoint) => chain.then((found) => {
+                    if (found) return true;
+                    return fetch(endpoint)
+                        .then((res) => (res.ok ? res.json() : null))
+                        .then((data) => {
+                            if (!data) return false;
+                            if (data.thumbnail && data.thumbnail.source) {
+                                return setCandidate(data.thumbnail.source);
+                            }
+                            if (data.originalimage && data.originalimage.source) {
+                                return setCandidate(data.originalimage.source);
+                            }
+                            const pages = data.query && data.query.pages;
+                            if (pages) {
+                                const list = Object.values(pages);
+                                for (let i = 0; i < list.length; i++) {
+                                    const info = list[i] && list[i].imageinfo && list[i].imageinfo[0];
+                                    const url = info && (info.thumburl || info.url);
+                                    if (setCandidate(url)) return true;
+                                }
+                            }
+                            return false;
+                        })
+                        .catch(() => false);
+                }), Promise.resolve(false)).then((foundAny) => {
+                    if (!foundAny && !mediaCache.get(cacheKey)) {
+                        mediaCache.set(cacheKey, directFilePath);
+                    }
+                });
+
+                return '';
+            }
+
+            function getCharacterImageSrc(char) {
+                if (!char) return '';
+                if (DIRECT_COMMONS_FILES[char.id]) return DIRECT_COMMONS_FILES[char.id];
+                const title = WIKI_TITLES[char.id] || char.name;
+                return resolveWikiCommonsImage(`char_${char.id}`, title);
+            }
+
+            function getSeImageSrc(catKey, item) {
+                if (!item) return '';
+                const rawTitle = catKey === 'music' ? `${item.title} ${item.sub}` : item.title;
+                return resolveWikiCommonsImage(`se_${catKey}_${slugKey(rawTitle)}`, rawTitle);
+            }
+
+            function renderImageTag(src, altText, extraClass = 'w-full h-full object-cover object-top') {
+                const safeAlt = String(altText || '').replace(/"/g, '&quot;');
+                const hiddenClass = src ? '' : 'media-hidden-clean';
+                return `<img src="${src || ''}" alt="${safeAlt}" loading="lazy" referrerpolicy="no-referrer" onload="if(!this.naturalWidth){this.classList.add('media-hidden-clean');}" onerror="this.onerror=null;this.classList.add('media-hidden-clean');" class="${extraClass} ${hiddenClass}">`;
+            }
+
+            /**
+             * 4. BASE DE 160 PERSONAGENS REAIS E FICTÍCIOS
+             */
+            const FEATURED_160 = [
+                { id: 'fernando_pessoa', name: 'Fernando Pessoa', type: 'real', domain: 'Literatura Portuguesa', tag: 'Observador de mil facetas e vida interior rica', desc: 'Repara em nuances que passam despercebidas e prefere o sossego da reflexão ao barulho constante.', traits: ['Observador', 'Sensível', 'Profundo'], target: { abertura: 94, empatia: 76, energia: 20, estrutura: 56, assertividade: 36 } },
+                { id: 'amalia_rodrigues', name: 'Amália Rodrigues', type: 'real', domain: 'Fado & Cultura Portuguesa', tag: 'Entrega emocional intensa e presença marcante', desc: 'Vive cada emoção com verdade e transmite força humana sem precisar de disfarces.', traits: ['Emotiva', 'Autêntica', 'Firme'], target: { abertura: 82, empatia: 95, energia: 58, estrutura: 68, assertividade: 82 } },
+                { id: 'cristiano_ronaldo', name: 'Cristiano Ronaldo', type: 'real', domain: 'Desporto • Portugal', tag: 'Disciplina de ferro, ambição e foco em repetir', desc: 'Leva a rotina, o treino e a superação pessoal a sério, sem depender apenas do talento do momento.', traits: ['Disciplinado', 'Determinado', 'Competitivo'], target: { abertura: 56, empatia: 54, energia: 74, estrutura: 97, assertividade: 94 } },
+                { id: 'jose_saramago', name: 'José Saramago', type: 'real', domain: 'Literatura Portuguesa', tag: 'Ironia lúcida, rigor e atenção ao humano', desc: 'Combina cuidado na escrita e na reflexão com um olhar atento à dignidade das pessoas.', traits: ['Lúcido', 'Persistente', 'Humano'], target: { abertura: 88, empatia: 84, energia: 46, estrutura: 82, assertividade: 80 } },
+                { id: 'sophia_mello_breyner', name: 'Sophia de Mello Breyner', type: 'real', domain: 'Poesia Portuguesa', tag: 'Clareza luminosa e coerência firme', desc: 'Une sensibilidade poética e atenção ao mundo real com integridade tranquila.', traits: ['Clara', 'Sensível', 'Coerente'], target: { abertura: 88, empatia: 84, energia: 44, estrutura: 85, assertividade: 78 } },
+                { id: 'marie_curie', name: 'Marie Curie', type: 'real', domain: 'Ciência', tag: 'Foco silencioso e curiosidade incansável', desc: 'Avança com método e tenacidade num tema que a fascina, longe da busca por aplausos.', traits: ['Focada', 'Curiosa', 'Tenaz'], target: { abertura: 90, empatia: 56, energia: 22, estrutura: 96, assertividade: 76 } },
+                { id: 'frida_kahlo', name: 'Frida Kahlo', type: 'real', domain: 'Arte', tag: 'Expressão sem filtros e emoção viva', desc: 'Transforma vivências intensas em arte própria e não aceita moldes impostos.', traits: ['Expressiva', 'Original', 'Forte'], target: { abertura: 94, empatia: 92, energia: 62, estrutura: 48, assertividade: 84 } },
+                { id: 'albert_einstein', name: 'Albert Einstein', type: 'real', domain: 'Física', tag: 'Imaginação curiosa e humor desarmante', desc: 'Questiona o óbvio com leveza e pensa por imagens antes de seguir fórmulas prontas.', traits: ['Imaginativo', 'Questionador', 'Leve'], target: { abertura: 97, empatia: 62, energia: 44, estrutura: 42, assertividade: 64 } },
+                { id: 'carl_sagan', name: 'Carl Sagan', type: 'real', domain: 'Astronomia', tag: 'Espanto pelo mundo e vontade de partilhar', desc: 'Junta curiosidade larga com empatia e clareza para explicar coisas complexas.', traits: ['Curioso', 'Acessível', 'Inspirador'], target: { abertura: 95, empatia: 78, energia: 66, estrutura: 74, assertividade: 62 } },
+                { id: 'nelson_mandela', name: 'Nelson Mandela', type: 'real', domain: 'Liderança & Paz', tag: 'Paciência estratégica e dignidade serena', desc: 'Mantém a calma em cenários difíceis, escuta com atenção e age com visão longa.', traits: ['Sereno', 'Estratégico', 'Empático'], target: { abertura: 66, empatia: 86, energia: 72, estrutura: 88, assertividade: 78 } },
+                { id: 'maya_angelou', name: 'Maya Angelou', type: 'real', domain: 'Literatura & Ativismo', tag: 'Palavra cuidada e presença calorosa', desc: 'Combina empatia profunda com firmeza naquilo que defende.', traits: ['Acolhedora', 'Firme', 'Articulada'], target: { abertura: 85, empatia: 95, energia: 78, estrutura: 72, assertividade: 82 } },
+                { id: 'rosa_parks', name: 'Rosa Parks', type: 'real', domain: 'Direitos Civis', tag: 'Firmeza calma que marca o momento', desc: 'Não precisa de alarido para impor limites claros quando algo é injusto.', traits: ['Firme', 'Calma', 'Íntegra'], target: { abertura: 62, empatia: 90, energia: 42, estrutura: 88, assertividade: 80 } },
+                { id: 'malala', name: 'Malala Yousafzai', type: 'real', domain: 'Educação & Direitos', tag: 'Coragem tranquila e propósito claro', desc: 'Defende causas com convicção serena e atenção ao impacto nas pessoas.', traits: ['Corajosa', 'Focada', 'Empática'], target: { abertura: 76, empatia: 88, energia: 64, estrutura: 84, assertividade: 86 } },
+                { id: 'nikola_tesla', name: 'Nikola Tesla', type: 'real', domain: 'Engenharia', tag: 'Mergulho profundo e ritmo próprio', desc: 'Prefere trabalhar em silêncio e explorar ideias técnicas com intensidade.', traits: ['Focado', 'Inventivo', 'Reservado'], target: { abertura: 93, empatia: 42, energia: 18, estrutura: 85, assertividade: 68 } },
+                { id: 'charles_darwin', name: 'Charles Darwin', type: 'real', domain: 'Ciências Naturais', tag: 'Observação paciente e ponderação', desc: 'Recolhe pistas com calma e prefere pensar bem antes de concluir.', traits: ['Observador', 'Cauteloso', 'Curioso'], target: { abertura: 88, empatia: 68, energia: 32, estrutura: 84, assertividade: 38 } },
+                { id: 'mozart', name: 'W. A. Mozart', type: 'real', domain: 'Música', tag: 'Espontaneidade viva e brincadeira', desc: 'Combina facilidade criativa com humor solto e energia social.', traits: ['Espontâneo', 'Brincalhão', 'Criativo'], target: { abertura: 94, empatia: 70, energia: 86, estrutura: 36, assertividade: 72 } },
+                { id: 'hermione_granger', name: 'Hermione Granger', type: 'fiction', domain: 'Harry Potter', tag: 'Preparação, lealdade e foco nos detalhes', desc: 'Antecipa problemas, estuda a sério e apoia os amigos quando aperta.', traits: ['Organizada', 'Leal', 'Prática'], target: { abertura: 76, empatia: 72, energia: 48, estrutura: 96, assertividade: 78 } },
+                { id: 'luffy', name: 'Monkey D. Luffy', type: 'fiction', domain: 'One Piece', tag: 'Impulso livre e lealdade sem filtros', desc: 'Age com entusiasmo direto, confia nos amigos e não complica o que é simples.', traits: ['Espontâneo', 'Entusiasta', 'Leal'], target: { abertura: 88, empatia: 82, energia: 92, estrutura: 18, assertividade: 95 } },
+                { id: 'wednesday_addams', name: 'Wednesday Addams', type: 'fiction', domain: 'Família Addams', tag: 'Humor seco e espaço próprio intocável', desc: 'Dispensa conversa fiada, fala sem rodeios e valoriza independência.', traits: ['Independente', 'Direta', 'Reservada'], target: { abertura: 72, empatia: 36, energia: 14, estrutura: 82, assertividade: 86 } },
+                { id: 'tony_stark', name: 'Tony Stark', type: 'fiction', domain: 'Marvel', tag: 'Piada rápida e improviso criativo', desc: 'Resolve impasses à sua maneira, usa o humor para desarmar e reage rápido.', traits: ['Rápido', 'Irreverente', 'Prático'], target: { abertura: 90, empatia: 46, energia: 82, estrutura: 52, assertividade: 90 } },
+                { id: 'peter_parker', name: 'Peter Parker', type: 'fiction', domain: 'Marvel', tag: 'Empatia alta e sempre a correr', desc: 'Tenta ajudar todos, faz piadas para aliviar a tensão e leva responsabilidades a peito.', traits: ['Empático', 'Prestativo', 'Bem-humorado'], target: { abertura: 78, empatia: 88, energia: 64, estrutura: 58, assertividade: 56 } },
+                { id: 'sherlock_holmes', name: 'Sherlock Holmes', type: 'fiction', domain: 'Literatura', tag: 'Olhar atento a detalhes e lógica fria', desc: 'Repara no que escapa à maioria e prefere factos a dramas emocionais.', traits: ['Analítico', 'Detalhista', 'Independente'], target: { abertura: 84, empatia: 26, energia: 24, estrutura: 74, assertividade: 76 } },
+                { id: 'gandalf', name: 'Gandalf', type: 'fiction', domain: 'O Senhor dos Anéis', tag: 'Conselho calmo e visão larga', desc: 'Mantém serenidade nos momentos difíceis e ajuda os outros a decidir.', traits: ['Calmo', 'Sábio', 'Presente'], target: { abertura: 80, empatia: 78, energia: 50, estrutura: 76, assertividade: 70 } },
+                { id: 'samwise_gamgee', name: 'Samwise Gamgee', type: 'fiction', domain: 'O Senhor dos Anéis', tag: 'Lealdade sólida e pés na terra', desc: 'É o apoio constante nas horas difíceis, prático, fiel e atento ao essencial.', traits: ['Fiel', 'Prático', 'Acolhedor'], target: { abertura: 46, empatia: 92, energia: 60, estrutura: 86, assertividade: 62 } },
+                { id: 'ted_lasso', name: 'Ted Lasso', type: 'fiction', domain: 'Ted Lasso', tag: 'Otimismo teimoso e escuta genuína', desc: 'Valoriza as pessoas, desarma conflitos com humanidade e repara no que importa.', traits: ['Empático', 'Otimista', 'Atento'], target: { abertura: 74, empatia: 96, energia: 86, estrutura: 64, assertividade: 62 } },
+                { id: 'frieren', name: 'Frieren', type: 'fiction', domain: 'Frieren', tag: 'Ritmo calmo e pequenas descobertas', desc: 'Vai devagar, gosta de detalhes simples e aprende com o tempo a dar valor aos momentos.', traits: ['Calma', 'Curiosa', 'Introspetiva'], target: { abertura: 82, empatia: 66, energia: 26, estrutura: 54, assertividade: 44 } },
+                { id: 'batman', name: 'Bruce Wayne (Batman)', type: 'fiction', domain: 'DC Comics', tag: 'Disciplina estrita e atuação reservada', desc: 'Planeia com antecedência, mantém foco forte e prefere agir sem alarido.', traits: ['Metódico', 'Focado', 'Reservado'], target: { abertura: 54, empatia: 44, energia: 16, estrutura: 95, assertividade: 88 } },
+                { id: 'aang', name: 'Aang', type: 'fiction', domain: 'Avatar', tag: 'Leveza no trato e sensibilidade real', desc: 'Mistura boa disposição com empatia e procura resolver as coisas sem dureza desnecessária.', traits: ['Leve', 'Sensível', 'Adaptável'], target: { abertura: 86, empatia: 92, energia: 84, estrutura: 44, assertividade: 58 } }
+            ];
+
+            function build160Characters() {
+                const map = new Map();
+                FEATURED_160.forEach((c) => {
+                    map.set(c.id, {
+                        ...c,
+                        target: {
+                            abertura: c.target.abertura,
+                            empatia: c.target.empatia,
+                            energia: c.target.energia,
+                            estrutura: c.target.estrutura,
+                            assertividade: c.target.assertividade ?? 65
+                        }
+                    });
+                });
+
+                const realNames = [
+                    ['Eça de Queirós', 'Literatura Portuguesa'], ['Luís de Camões', 'Poesia Portuguesa'],
+                    ['Florbela Espanca', 'Poesia Portuguesa'], ['Natália Correia', 'Cultura Portuguesa'],
+                    ['José Régio', 'Literatura Portuguesa'], ['Agustina Bessa-Luís', 'Literatura Portuguesa'],
+                    ['Paula Rego', 'Arte Portuguesa'], ['Álvaro Siza Vieira', 'Arquitetura Portuguesa'],
+                    ['Eduardo Souto de Moura', 'Arquitetura Portuguesa'], ['Mariza', 'Música Portuguesa'],
+                    ['Carlos Paredes', 'Guitarra Portuguesa'], ['Aristides de Sousa Mendes', 'Humanismo'],
+                    ['Clarice Lispector', 'Literatura'], ['Jorge Luis Borges', 'Literatura'],
+                    ['Gabriel García Márquez', 'Literatura'], ['Isabel Allende', 'Literatura'],
+                    ['Toni Morrison', 'Literatura'], ['Jane Austen', 'Literatura'],
+                    ['Virginia Woolf', 'Literatura'], ['Machado de Assis', 'Literatura'],
+                    ['Leonardo da Vinci', 'Arte & Ciência'], ['Galileu Galilei', 'Astronomia'],
+                    ['Isaac Newton', 'Física'], ['Ada Lovelace', 'Computação'],
+                    ['Alan Turing', 'Computação'], ['Grace Hopper', 'Computação'],
+                    ['Katherine Johnson', 'Matemática'], ['Rosalind Franklin', 'Biofísica'],
+                    ['Jane Goodall', 'Natureza'], ['David Attenborough', 'Natureza'],
+                    ['Rachel Carson', 'Ecologia'], ['Santiago Ramón y Cajal', 'Neurociência'],
+                    ['Hayao Miyazaki', 'Animação'], ['Anthony Bourdain', 'Gastronomia & Viagens'],
+                    ['Van Gogh', 'Pintura'], ['Claude Monet', 'Pintura'],
+                    ['Yayoi Kusama', 'Arte Contemporânea'], ['Björk', 'Música'],
+                    ['Nina Simone', 'Música'], ['David Bowie', 'Música'],
+                    ['Freddie Mercury', 'Música'], ['Yo-Yo Ma', 'Música'],
+                    ['Akira Kurosawa', 'Cinema'], ['Agnès Varda', 'Cinema'],
+                    ['Stanley Kubrick', 'Cinema'], ['Bong Joon-ho', 'Cinema'],
+                    ['Marcus Aurelius', 'Filosofia'], ['Epicteto', 'Filosofia'],
+                    ['Sêneca', 'Filosofia'], ['Aristóteles', 'Filosofia'],
+                    ['Hipátia', 'Filosofia & Matemática'], ['Simone de Beauvoir', 'Filosofia'],
+                    ['Hannah Arendt', 'Pensamento Político'], ['Baruch Spinoza', 'Filosofia'],
+                    ['Paulo Freire', 'Educação'], ['Ayrton Senna', 'Automobilismo'],
+                    ['Marta Vieira da Silva', 'Futebol'], ['Nadia Comăneci', 'Ginástica'],
+                    ['Jesse Owens', 'Atletismo'], ['Bruce Lee', 'Artes Marciais'],
+                    ['Steve Jobs', 'Design & Produto'], ['Cleópatra', 'História Antiga'],
+                    ['Oprah Winfrey', 'Comunicação'], ['J.R.R. Tolkien', 'Literatura']
+                ];
+
+                const fictionNames = [
+                    ['Aragorn', 'O Senhor dos Anéis'], ['Legolas', 'O Senhor dos Anéis'],
+                    ['Gimli', 'O Senhor dos Anéis'], ['Frodo Bolseiro', 'O Senhor dos Anéis'],
+                    ['Bilbo Bolseiro', 'O Hobbit'], ['Elrond', 'O Senhor dos Anéis'],
+                    ['Éowyn', 'O Senhor dos Anéis'], ['Luna Lovegood', 'Harry Potter'],
+                    ['Neville Longbottom', 'Harry Potter'], ['Remus Lupin', 'Harry Potter'],
+                    ['Minerva McGonagall', 'Harry Potter'], ['Ron Weasley', 'Harry Potter'],
+                    ['Rory Gilmore', 'Gilmore Girls'], ['Lorelai Gilmore', 'Gilmore Girls'],
+                    ['Abed Nadir', 'Community'], ['Troy Barnes', 'Community'],
+                    ['Annie Edison', 'Community'], ['Britta Perry', 'Community'],
+                    ['Jake Peralta', 'Brooklyn Nine-Nine'], ['Captain Holt', 'Brooklyn Nine-Nine'],
+                    ['Amy Santiago', 'Brooklyn Nine-Nine'], ['Rosa Diaz', 'Brooklyn Nine-Nine'],
+                    ['Charles Boyle', 'Brooklyn Nine-Nine'], ['Leslie Knope', 'Parks and Recreation'],
+                    ['April Ludgate', 'Parks and Recreation'], ['Jim Halpert', 'The Office'],
+                    ['Pam Beesly', 'The Office'], ['Dwight Schrute', 'The Office'],
+                    ['Michael Scott', 'The Office'], ['Chihiro', 'A Viagem de Chihiro'],
+                    ['Totoro', 'Meu Vizinho Totoro'], ['Kiki', 'Kiki'],
+                    ['Howl', 'Castelo Andante'], ['Sophie Hatter', 'Castelo Andante'],
+                    ['San', 'Princesa Mononoke'], ['Ashitaka', 'Princesa Mononoke'],
+                    ['Nausicaä', 'Nausicaä'], ['Naruto Uzumaki', 'Naruto'],
+                    ['Kakashi Hatake', 'Naruto'], ['Zoro', 'One Piece'],
+                    ['Nami', 'One Piece'], ['Sanji', 'One Piece'],
+                    ['Nico Robin', 'One Piece'], ['Usopp', 'One Piece'],
+                    ['Chopper', 'One Piece'], ['Tanjiro Kamado', 'Demon Slayer'],
+                    ['Nezuko Kamado', 'Demon Slayer'], ['Mob', 'Mob Psycho 100'],
+                    ['Reigen Arataka', 'Mob Psycho 100'], ['Maomao', 'Apothecary Diaries'],
+                    ['Link', 'The Legend of Zelda'], ['Princess Zelda', 'The Legend of Zelda'],
+                    ['Samus Aran', 'Metroid'], ['Ellie Williams', 'The Last of Us'],
+                    ['Joel Miller', 'The Last of Us'], ['Aloy', 'Horizon'],
+                    ['Arthur Morgan', 'Red Dead Redemption'], ['Lara Croft', 'Tomb Raider'],
+                    ['Miles Morales', 'Spider-Verse'], ['Wonder Woman', 'DC Comics'],
+                    ['Superman', 'DC Comics'], ['WALL-E', 'Pixar'],
+                    ['Cinderela', 'Contos Clássicos'], ['Rapunzel', 'Contos Clássicos']
+                ];
+
+                const profiles = [
+                    { tag: 'Curioso, atento e aberto a novas leituras do mundo', desc: 'Explora ideias com gosto, observa padrões no quotidiano e mantém mente viva.', traits: ['Curioso', 'Observador', 'Criativo'], o: 24, em: 6, en: 4, es: 2, as: 10 },
+                    { tag: 'Empatia próxima e cuidado com o clima humano', desc: 'Percebe facilmente o que os outros sentem e valoriza ligações verdadeiras.', traits: ['Empático', 'Atento', 'Acolhedor'], o: 4, em: 26, en: 6, es: 8, as: -4 },
+                    { tag: 'Energia social leve e boa presença em grupo', desc: 'Ganha ritmo na conversa, partilha ideias com facilidade e aproxima pessoas.', traits: ['Comunicativo', 'Dinâmico', 'Leve'], o: 8, em: 8, en: 26, es: -6, as: 12 },
+                    { tag: 'Método, consistência e compromisso com o que faz', desc: 'Prefere clareza, planeamento e cumprir o combinado sem deixar tudo solto.', traits: ['Organizado', 'Consistente', 'Prático'], o: -6, em: 2, en: -8, es: 26, as: 8 },
+                    { tag: 'Firmeza direta e iniciativa quando surge o momento', desc: 'Sabe posicionar-se, tomar a frente e avançar com clareza.', traits: ['Decidido', 'Direto', 'Firme'], o: 6, em: -8, en: 6, es: 6, as: 26 },
+                    { tag: 'Sossego interior e reflexão antes de agir', desc: 'Valoriza espaço calmo, observa com cuidado e prefere respostas pensadas.', traits: ['Calmo', 'Pondera', 'Autónomo'], o: 12, em: 8, en: -22, es: 10, as: -10 }
+                ];
+
+                const pool = [
+                    ...realNames.map(([name, domain]) => ({ name, domain, type: 'real' })),
+                    ...fictionNames.map(([name, domain]) => ({ name, domain, type: 'fiction' }))
+                ];
+
+                const clamp = (v) => Math.max(12, Math.min(96, v));
+
+                pool.forEach((item, i) => {
+                    if (map.size >= 160) return;
+                    const baseSlug = slugKey(item.name);
+                    const id = map.has(baseSlug) ? `${baseSlug}_${i}` : baseSlug;
+                    if (map.has(id)) return;
+
+                    const p = profiles[i % profiles.length];
+                    const seed = 52 + ((i * 11) % 24);
+                    map.set(id, {
+                        id,
+                        name: item.name,
+                        type: item.type,
+                        domain: item.domain,
+                        tag: p.tag,
+                        desc: `${p.desc} Em ${item.domain}, reflete um estilo quotidiano reconhecível.`,
+                        traits: p.traits,
+                        target: {
+                            abertura: clamp(seed + p.o + ((i % 5) - 2) * 3),
+                            empatia: clamp(seed + p.em + (((i + 1) % 5) - 2) * 3),
+                            energia: clamp(seed + p.en + (((i + 2) % 5) - 2) * 3),
+                            estrutura: clamp(seed + p.es + (((i + 3) % 5) - 2) * 3),
+                            assertividade: clamp(seed + p.as + (((i + 4) % 5) - 2) * 3)
+                        }
+                    });
+                });
+
+                return Array.from(map.values()).slice(0, 160);
+            }
+
+            const CHARACTERS = build160Characters();
+
+            /**
+             * 5. BANCO "SE FOSSES..." — 350 OPÇÕES (70 POR CATEGORIA) COM NOMES LIMPOS,
+             * MÚSICAS FAMOSAS REAIS E FRASES COMPLETAS E INSPIRADORAS
+             */
+            const SE_BASE_ITEMS = {
+                music: [
+                    { title: 'Bohemian Rhapsody', sub: 'Queen', why: 'Combina intensidade emocional, imaginação larga e coragem de mudar de tom a meio.', t: { abertura: 92, empatia: 84, energia: 74, estrutura: 44, assertividade: 82 } },
+                    { title: 'Blinding Lights', sub: 'The Weeknd', why: 'Reflete ritmo acelerado, energia noturna e impulso para avançar sem travões.', t: { abertura: 78, empatia: 58, energia: 88, estrutura: 66, assertividade: 84 } },
+                    { title: 'Smells Like Teen Spirit', sub: 'Nirvana', why: 'Espelha frontalidade crua, rejeição de moldes fáceis e força sem filtros.', t: { abertura: 84, empatia: 66, energia: 78, estrutura: 28, assertividade: 92 } },
+                    { title: 'Shape of You', sub: 'Ed Sheeran', why: 'Mostra leveza no trato, ritmo fácil e abertura natural para o convívio.', t: { abertura: 72, empatia: 78, energia: 86, estrutura: 64, assertividade: 72 } },
+                    { title: 'Billie Jean', sub: 'Michael Jackson', why: 'Une presença marcante, precisão rítmica e firmeza silenciosa na própria caminhada.', t: { abertura: 74, empatia: 60, energia: 72, estrutura: 88, assertividade: 86 } },
+                    { title: 'Fix You', sub: 'Coldplay', why: 'Traduz empatia profunda, cuidado com quem está perto e paciência nos dias pesados.', t: { abertura: 74, empatia: 95, energia: 48, estrutura: 70, assertividade: 54 } },
+                    { title: 'Dreams', sub: 'Fleetwood Mac', why: 'Reflete serenidade fluida, escuta atenta e confiança no próprio caminho.', t: { abertura: 86, empatia: 80, energia: 38, estrutura: 54, assertividade: 58 } },
+                    { title: 'As It Was', sub: 'Harry Styles', why: 'Captura nuances entre o movimento exterior e a reflexão interior do dia a dia.', t: { abertura: 82, empatia: 86, energia: 64, estrutura: 58, assertividade: 62 } },
+                    { title: 'Imagine', sub: 'John Lennon', why: 'Mostra visão aberta, sensibilidade humana e vontade de construir pontes.', t: { abertura: 90, empatia: 92, energia: 42, estrutura: 56, assertividade: 66 } },
+                    { title: 'Lose Yourself', sub: 'Eminem', why: 'Espelha foco intenso, determinação sob pressão e preparo antes do momento decisivo.', t: { abertura: 72, empatia: 54, energia: 76, estrutura: 92, assertividade: 95 } },
+                    { title: 'Levitating', sub: 'Dua Lipa', why: 'Combina boa disposição, espírito de grupo e energia leve para o quotidiano.', t: { abertura: 80, empatia: 76, energia: 92, estrutura: 62, assertividade: 74 } },
+                    { title: 'Viva La Vida', sub: 'Coldplay', why: 'Reflete memória, visão histórica e sentido de propósito em momentos de mudança.', t: { abertura: 82, empatia: 82, energia: 70, estrutura: 74, assertividade: 76 } },
+                    { title: 'Sunflower', sub: 'Post Malone & Swae Lee', why: 'Traduz descontração, proximidade e naturalidade nas relações do dia a dia.', t: { abertura: 78, empatia: 84, energia: 82, estrutura: 42, assertividade: 60 } },
+                    { title: 'Rolling in the Deep', sub: 'Adele', why: 'Mostra intensidade emocional, clareza de limites e voz firme quando algo falha.', t: { abertura: 70, empatia: 88, energia: 66, estrutura: 76, assertividade: 88 } },
+                    { title: 'HUMBLE.', sub: 'Kendrick Lamar', why: 'Espelha lucidez, postura direta e atenção ao que é verdadeiro sem alarido.', t: { abertura: 80, empatia: 62, energia: 68, estrutura: 78, assertividade: 88 } },
+                    { title: 'Take On Me', sub: 'a-ha', why: 'Combina curiosidade viva, entusiasmo e vontade de experimentar novos horizontes.', t: { abertura: 90, empatia: 70, energia: 84, estrutura: 52, assertividade: 76 } }
+                ],
+                phrase: [
+                    { title: '“Vamos ver onde isto dá.”', sub: 'Frase', why: 'Une abertura ao novo com presença no presente.', t: { abertura: 86, empatia: 68, energia: 62, estrutura: 50, assertividade: 70 } },
+                    { title: '“Primeiro entendo; depois decido.”', sub: 'Frase', why: 'Reflete ponderação e leitura cuidadosa.', t: { abertura: 68, empatia: 64, energia: 34, estrutura: 84, assertividade: 36 } },
+                    { title: '“Faz-se com cuidado.”', sub: 'Frase', why: 'Mostra estrutura sólida e respeito pelo trabalho.', t: { abertura: 58, empatia: 58, energia: 46, estrutura: 95, assertividade: 82 } },
+                    { title: '“Pessoas acima de tudo.”', sub: 'Frase', why: 'Destaca sensibilidade e cuidado com os outros.', t: { abertura: 72, empatia: 95, energia: 76, estrutura: 62, assertividade: 48 } },
+                    { title: '“Falo com clareza.”', sub: 'Frase', why: 'Combina assertividade clara com autocontrolo.', t: { abertura: 66, empatia: 66, energia: 52, estrutura: 82, assertividade: 84 } },
+                    { title: '“Há sempre outro ângulo.”', sub: 'Frase', why: 'Espelha curiosidade e facilidade em sair do óbvio.', t: { abertura: 95, empatia: 72, energia: 54, estrutura: 52, assertividade: 64 } },
+                    { title: '“O meu sossego importa.”', sub: 'Frase', why: 'Mostra clareza sobre limites e tempo sozinho.', t: { abertura: 68, empatia: 68, energia: 18, estrutura: 72, assertividade: 66 } },
+                    { title: '“Um pouco de humor ajuda.”', sub: 'Frase', why: 'Traduz boa disposição e facilidade social.', t: { abertura: 76, empatia: 80, energia: 88, estrutura: 34, assertividade: 68 } },
+                    { title: '“Avanço e aprendo no caminho.”', sub: 'Frase', why: 'Reflete coragem para tentar e ajustar.', t: { abertura: 82, empatia: 64, energia: 66, estrutura: 44, assertividade: 88 } },
+                    { title: '“Os detalhes contam.”', sub: 'Frase', why: 'Combina observação e cuidado com pormenores.', t: { abertura: 78, empatia: 84, energia: 42, estrutura: 86, assertividade: 52 } },
+                    { title: '“Lealdade não se negocia.”', sub: 'Frase', why: 'Destaca lealdade e clareza de valores.', t: { abertura: 56, empatia: 88, energia: 58, estrutura: 84, assertividade: 74 } },
+                    { title: '“Menos ruído, mais sentido.”', sub: 'Frase', why: 'Ajusta-se a quem prefere substância a barulho.', t: { abertura: 80, empatia: 62, energia: 24, estrutura: 80, assertividade: 62 } },
+                    { title: '“Cada dia ensina algo.”', sub: 'Frase', why: 'Mostra gosto constante por aprender.', t: { abertura: 88, empatia: 74, energia: 48, estrutura: 66, assertividade: 46 } },
+                    { title: '“Eu dou o primeiro passo.”', sub: 'Frase', why: 'Reflete iniciativa quando o grupo hesita.', t: { abertura: 78, empatia: 56, energia: 78, estrutura: 60, assertividade: 92 } },
+                    { title: '“Estou aqui para ouvir.”', sub: 'Frase', why: 'Valoriza empatia calma sem invadir.', t: { abertura: 70, empatia: 92, energia: 44, estrutura: 74, assertividade: 42 } },
+                    { title: '“Sem plano rígido hoje.”', sub: 'Frase', why: 'Combina improviso leve e confiança no momento.', t: { abertura: 88, empatia: 70, energia: 74, estrutura: 22, assertividade: 72 } }
+                ],
+                place: [
+                    { title: 'Biblioteca', sub: 'Lugar', why: 'Combina introspeção, ideias e sossego.', t: { abertura: 84, empatia: 66, energia: 18, estrutura: 84, assertividade: 44 } },
+                    { title: 'Miradouro', sub: 'Lugar', why: 'Reflete horizonte amplo e pausa.', t: { abertura: 86, empatia: 82, energia: 42, estrutura: 58, assertividade: 56 } },
+                    { title: 'Café', sub: 'Lugar', why: 'Espelha presença social e ritmo quotidiano.', t: { abertura: 68, empatia: 76, energia: 88, estrutura: 66, assertividade: 74 } },
+                    { title: 'Atelier', sub: 'Lugar', why: 'Traduz abertura criativa e identidade própria.', t: { abertura: 96, empatia: 78, energia: 50, estrutura: 46, assertividade: 72 } },
+                    { title: 'Serra', sub: 'Lugar', why: 'Favorece descanso e ar puro.', t: { abertura: 70, empatia: 80, energia: 22, estrutura: 74, assertividade: 52 } },
+                    { title: 'Estação', sub: 'Lugar', why: 'Combina movimento, passagem e descoberta.', t: { abertura: 88, empatia: 68, energia: 76, estrutura: 54, assertividade: 74 } },
+                    { title: 'Jardim', sub: 'Lugar', why: 'Reflete equilíbrio e observação serena.', t: { abertura: 78, empatia: 84, energia: 30, estrutura: 76, assertividade: 42 } },
+                    { title: 'Esplanada', sub: 'Lugar', why: 'Mostra sociabilidade e conversa solta.', t: { abertura: 72, empatia: 82, energia: 92, estrutura: 42, assertividade: 68 } },
+                    { title: 'Escritório', sub: 'Lugar', why: 'Ajusta-se a quem preza ordem e foco.', t: { abertura: 64, empatia: 46, energia: 26, estrutura: 95, assertividade: 78 } },
+                    { title: 'Mercado', sub: 'Lugar', why: 'Combina variedade e convívio.', t: { abertura: 82, empatia: 78, energia: 82, estrutura: 52, assertividade: 72 } },
+                    { title: 'Varanda', sub: 'Lugar', why: 'Reflete perspetiva e autonomia.', t: { abertura: 80, empatia: 64, energia: 38, estrutura: 72, assertividade: 62 } },
+                    { title: 'Oficina', sub: 'Lugar', why: 'Espelha iniciativa e espírito prático.', t: { abertura: 90, empatia: 52, energia: 46, estrutura: 74, assertividade: 84 } },
+                    { title: 'Cozinha', sub: 'Lugar', why: 'Destaca empatia e partilha próxima.', t: { abertura: 56, empatia: 94, energia: 84, estrutura: 70, assertividade: 58 } },
+                    { title: 'Trilho', sub: 'Lugar', why: 'Combina persistência e passo firme.', t: { abertura: 78, empatia: 58, energia: 32, estrutura: 86, assertividade: 80 } },
+                    { title: 'Livraria', sub: 'Lugar', why: 'Ideal para mentes curiosas e atentas.', t: { abertura: 88, empatia: 78, energia: 46, estrutura: 68, assertividade: 50 } },
+                    { title: 'Praia', sub: 'Lugar', why: 'Reflete espaço aberto e serenidade.', t: { abertura: 76, empatia: 74, energia: 24, estrutura: 62, assertividade: 54 } }
+                ],
+                food: [
+                    { title: 'Ramen', sub: 'Comida', why: 'Combina profundidade, calor e aconchego.', t: { abertura: 84, empatia: 84, energia: 44, estrutura: 76, assertividade: 56 } },
+                    { title: 'Croissant', sub: 'Comida', why: 'Espelha arranque rápido e simples.', t: { abertura: 70, empatia: 62, energia: 64, estrutura: 78, assertividade: 72 } },
+                    { title: 'Assado', sub: 'Comida', why: 'Reflete cuidado genuíno e partilha.', t: { abertura: 52, empatia: 92, energia: 78, estrutura: 80, assertividade: 58 } },
+                    { title: 'Sushi', sub: 'Comida', why: 'Ajusta-se a quem valoriza precisão e clareza.', t: { abertura: 74, empatia: 52, energia: 38, estrutura: 94, assertividade: 70 } },
+                    { title: 'Petiscos', sub: 'Comida', why: 'Traduz sociabilidade, variedade e leveza.', t: { abertura: 86, empatia: 78, energia: 90, estrutura: 36, assertividade: 78 } },
+                    { title: 'Tarte', sub: 'Comida', why: 'Mostra sensibilidade e doçura.', t: { abertura: 64, empatia: 88, energia: 54, estrutura: 72, assertividade: 42 } },
+                    { title: 'Caril', sub: 'Comida', why: 'Reflete curiosidade por sabores marcantes.', t: { abertura: 92, empatia: 68, energia: 62, estrutura: 58, assertividade: 80 } },
+                    { title: 'Pão', sub: 'Comida', why: 'Combina pragmatismo e autenticidade.', t: { abertura: 58, empatia: 64, energia: 48, estrutura: 82, assertividade: 68 } },
+                    { title: 'Fruta', sub: 'Comida', why: 'Espelha leveza e energia prática.', t: { abertura: 74, empatia: 60, energia: 60, estrutura: 80, assertividade: 74 } },
+                    { title: 'Chocolate', sub: 'Comida', why: 'Ajusta-se a quem junta firmeza e intensidade.', t: { abertura: 80, empatia: 66, energia: 32, estrutura: 78, assertividade: 82 } },
+                    { title: 'Pizza', sub: 'Comida', why: 'Reflete convívio fácil e descontração.', t: { abertura: 70, empatia: 78, energia: 92, estrutura: 32, assertividade: 66 } },
+                    { title: 'Chá', sub: 'Comida', why: 'Mostra necessidade de pausa e tranquilidade.', t: { abertura: 72, empatia: 78, energia: 20, estrutura: 74, assertividade: 38 } },
+                    { title: 'Tapas', sub: 'Comida', why: 'Combina curiosidade e conversa.', t: { abertura: 82, empatia: 70, energia: 80, estrutura: 42, assertividade: 70 } },
+                    { title: 'Risotto', sub: 'Comida', why: 'Espelha dedicação ao processo até ao fim.', t: { abertura: 72, empatia: 76, energia: 44, estrutura: 90, assertividade: 60 } },
+                    { title: 'Gelado', sub: 'Comida', why: 'Traduz gosto por experimentar com leveza.', t: { abertura: 90, empatia: 74, energia: 68, estrutura: 44, assertividade: 64 } },
+                    { title: 'Sopa', sub: 'Comida', why: 'Destaca empatia e conforto simples.', t: { abertura: 60, empatia: 92, energia: 48, estrutura: 76, assertividade: 46 } }
+                ],
+                animal: [
+                    { title: 'Corvo', sub: 'Animal', why: 'Combina curiosidade, observação e esperteza.', t: { abertura: 88, empatia: 56, energia: 34, estrutura: 76, assertividade: 74 } },
+                    { title: 'Raposa', sub: 'Animal', why: 'Espelha facilidade em ajustar-se ao terreno.', t: { abertura: 86, empatia: 62, energia: 48, estrutura: 58, assertividade: 78 } },
+                    { title: 'Lontra', sub: 'Animal', why: 'Reflete leveza, curiosidade e grupo.', t: { abertura: 84, empatia: 82, energia: 86, estrutura: 38, assertividade: 68 } },
+                    { title: 'Coruja', sub: 'Animal', why: 'Ajusta-se a quem observa muito e escolhe bem.', t: { abertura: 82, empatia: 64, energia: 18, estrutura: 82, assertividade: 54 } },
+                    { title: 'Lobo', sub: 'Animal', why: 'Mostra fidelidade ao círculo e firmeza.', t: { abertura: 66, empatia: 82, energia: 36, estrutura: 84, assertividade: 78 } },
+                    { title: 'Golfinho', sub: 'Animal', why: 'Combina sociabilidade, afeto e energia.', t: { abertura: 78, empatia: 92, energia: 94, estrutura: 52, assertividade: 72 } },
+                    { title: 'Elefante', sub: 'Animal', why: 'Reflete empatia profunda e paciência longa.', t: { abertura: 64, empatia: 94, energia: 62, estrutura: 86, assertividade: 74 } },
+                    { title: 'Gato', sub: 'Animal', why: 'Espelha autonomia e sossego no próprio espaço.', t: { abertura: 76, empatia: 62, energia: 22, estrutura: 54, assertividade: 72 } },
+                    { title: 'Águia', sub: 'Animal', why: 'Traduz visão de conjunto e iniciativa.', t: { abertura: 76, empatia: 46, energia: 32, estrutura: 86, assertividade: 92 } },
+                    { title: 'Cão', sub: 'Animal', why: 'Destaca proximidade e alegria partilhada.', t: { abertura: 60, empatia: 92, energia: 88, estrutura: 74, assertividade: 62 } },
+                    { title: 'Tartaruga', sub: 'Animal', why: 'Combina constância e ritmo sereno.', t: { abertura: 68, empatia: 76, energia: 28, estrutura: 88, assertividade: 46 } },
+                    { title: 'Esquilo', sub: 'Animal', why: 'Reflete mente viva e atenção ao movimento.', t: { abertura: 84, empatia: 64, energia: 64, estrutura: 72, assertividade: 66 } },
+                    { title: 'Servo', sub: 'Animal', why: 'Mostra gentileza e atenção ao ambiente.', t: { abertura: 74, empatia: 86, energia: 32, estrutura: 74, assertividade: 34 } },
+                    { title: 'Abelha', sub: 'Animal', why: 'Espelha disciplina e sentido de grupo.', t: { abertura: 56, empatia: 78, energia: 76, estrutura: 94, assertividade: 66 } },
+                    { title: 'Polvo', sub: 'Animal', why: 'Combina inteligência adaptável e liberdade.', t: { abertura: 96, empatia: 54, energia: 20, estrutura: 70, assertividade: 76 } },
+                    { title: 'Cavalo', sub: 'Animal', why: 'Traduz espaço aberto e energia natural.', t: { abertura: 80, empatia: 76, energia: 58, estrutura: 64, assertividade: 78 } }
+                ]
+            };
+
+            function expandSeCategory(catKey, baseList) {
+                const extraTitles = {
+                    music: [
+                        ['Starboy', 'The Weeknd'], ['Someone Like You', 'Adele'], ['Clocks', 'Coldplay'], ['Bad Guy', 'Billie Eilish'],
+                        ['Hotel California', 'Eagles'], ['Sweet Child O\' Mine', 'Guns N\' Roses'], ['Stairway to Heaven', 'Led Zeppelin'], ['Wonderwall', 'Oasis'],
+                        ['Creep', 'Radiohead'], ['Yellow', 'Coldplay'], ['Shallow', 'Lady Gaga & Bradley Cooper'], ['Uptown Funk', 'Mark Ronson & Bruno Mars'],
+                        ['Hallelujah', 'Leonard Cohen'], ['Let It Be', 'The Beatles'], ['Hey Jude', 'The Beatles'], ['Thriller', 'Michael Jackson'],
+                        ['Beat It', 'Michael Jackson'], ['Paint It Black', 'The Rolling Stones'], ['Karma Police', 'Radiohead'], ['No Surprises', 'Radiohead'],
+                        ['Mr. Brightside', 'The Killers'], ['Seven Nation Army', 'The White Stripes'], ['Zombie', 'The Cranberries'], ['With or Without You', 'U2'],
+                        ['Every Breath You Take', 'The Police'], ['Africa', 'Toto'], ['Careless Whisper', 'George Michael'], ['Skyfall', 'Adele'],
+                        ['Hello', 'Adele'], ['drivers license', 'Olivia Rodrigo'], ['good 4 u', 'Olivia Rodrigo'], ['Cruel Summer', 'Taylor Swift'],
+                        ['Anti-Hero', 'Taylor Swift'], ['Shake It Off', 'Taylor Swift'], ['Flowers', 'Miley Cyrus'], ['Espresso', 'Sabrina Carpenter'],
+                        ['Save Your Tears', 'The Weeknd'], ['Die With A Smile', 'Lady Gaga & Bruno Mars'], ['APT.', 'ROSÉ & Bruno Mars'], ['Believer', 'Imagine Dragons'],
+                        ['Radioactive', 'Imagine Dragons'], ['Demons', 'Imagine Dragons'], ['Counting Stars', 'OneRepublic'], ['Riptide', 'Vance Joy'],
+                        ['Take Me to Church', 'Hozier'], ['Somebody That I Used to Know', 'Gotye'], ['Royals', 'Lorde'], ['Happier Than Ever', 'Billie Eilish'],
+                        ['Birds of a Feather', 'Billie Eilish'], ['Sunflower Vol. 6', 'Harry Styles'], ['Watermelon Sugar', 'Harry Styles'], ['Golden Hour', 'JVKE'],
+                        ['Heat Waves', 'Glass Animals'], ['Sweater Weather', 'The Neighbourhood'], ['Iris', 'The Goo Goo Dolls'], ['Clair de Lune', 'Claude Debussy']
+                    ],
+                    phrase: [
+                        '“Com calma tudo encaixa.”', '“Sem pressa mas sem parar.”', '“Vamos testar e ver.”', '“Tudo tem o seu tempo.”',
+                        '“Foco no essencial.”', '“Escuto primeiro, falo depois.”', '“Mente aberta ao novo.”', '“Um passo de cada vez.”',
+                        '“Direto ao ponto.”', '“Há sempre outro caminho.”', '“Com verdade e respeito.”', '“Equilíbrio no dia a dia.”',
+                        '“Vamos em frente com confiança.”', '“Atenção aos detalhes.”', '“Calma por dentro, firmeza por fora.”', '“O simples costuma funcionar.”',
+                        '“Tempo para pensar bem.”', '“Aqui e agora.”', '“Cuidar de quem está perto.”', '“Sem rodeios desnecessários.”',
+                        '“Curiosidade sempre viva.”', '“Pés assentes na terra.”', '“Espaço para respirar.”', '“Vamos descobrir juntos.”',
+                        '“Palavra dada é palavra honrada.”', '“Leveza no olhar.”', '“Firme e justo.”', '“Paciência constrói.”',
+                        '“Cada ideia merece teste.”', '“Rotina leve e clara.”', '“Presença onde importa.”', '“Decidir com critério.”',
+                        '“Menos ruído, mais sentido.”', '“Passo firme e seguro.”', '“Cuidado mútuo sempre.”', '“Foco claro no alvo.”',
+                        '“Voz serena no momento certo.”', '“Respeito pelo próprio ritmo.”', '“Tudo se aprende com prática.”', '“Simplicidade com intenção.”',
+                        '“Observo, sinto e respondo.”', '“Pronto para o que vier.”', '“Calma interior que sustenta.”', '“Ação medida e consciente.”',
+                        '“Gratidão pelo percurso.”', '“Sem medo de tentar de novo.”', '“Clareza acima de tudo.”', '“Harmonia nas escolhas.”',
+                        '“Iniciativa quando faz falta.”', '“Serenidade sob pressão.”', '“Descoberta constante.”', '“Constância vence a pressa.”',
+                        '“Autenticidade sem pose.”', '“Respeito em cada conversa.”'
+                    ],
+                    place: [
+                        'Miradouro', 'Praia', 'Floresta', 'Montanha', 'Rio', 'Lago', 'Vale', 'Ilha',
+                        'Campo', 'Bosque', 'Cais', 'Farol', 'Claustro', 'Pátio', 'Terraço', 'Varanda',
+                        'Biblioteca', 'Arquivo', 'Museu', 'Galeria', 'Estúdio', 'Oficina', 'Laboratório', 'Observatório',
+                        'Café', 'Padaria', 'Mercado', 'Feira', 'Taberna', 'Adega', 'Pomar', 'Horta',
+                        'Estação', 'Porto', 'Ponte', 'Calçada', 'Travessa', 'Praça', 'Alameda', 'Parque',
+                        'Refúgio', 'Cabana', 'Mirante', 'Caminho', 'Encosta', 'Enseada', 'Duna', 'Gruta',
+                        'Átrio', 'Salão', 'Jardim', 'Estufa', 'Passeio', 'Avenida', 'Bairro', 'Aldeia'
+                    ],
+                    food: [
+                        'Arroz', 'Massa', 'Sopa', 'Caldo', 'Pão', 'Queijo', 'Mel', 'Figo',
+                        'Pera', 'Maçã', 'Uva', 'Laranja', 'Limão', 'Morango', 'Amora', 'Framboesa',
+                        'Castanha', 'Noz', 'Amêndoa', 'Avelã', 'Pistácio', 'Caju', 'Tâmara', 'Coco',
+                        'Bacalhau', 'Sardinha', 'Polvo', 'Camarão', 'Lula', 'Salmão', 'Atum', 'Dourada',
+                        'Frango', 'Pato', 'Borrego', 'Vitela', 'Porco', 'Peru', 'Coelho', 'Codorniz',
+                        'Batata', 'Grão', 'Feijão', 'Lentilha', 'Ervilha', 'Tomate', 'Cenoura', 'Abóbora',
+                        'Alface', 'Rúcula', 'Espinafre', 'Brócolo', 'Cogumelo', 'Azeitona', 'Azeite', 'Canela'
+                    ],
+                    animal: [
+                        'Raposa', 'Lobo', 'Servo', 'Javali', 'Texugo', 'Doninha', 'Lontra', 'Castor',
+                        'Esquilo', 'Coelho', 'Lebre', 'Ourizo', 'Toupeira', 'Rato', 'Morcego', 'Guaxinim',
+                        'Águia', 'Falcão', 'Gavião', 'Coruja', 'Mocho', 'Andorinha', 'Gaivota', 'Garça',
+                        'Cegonha', 'Pombo', 'Rouxinol', 'Pintassilgo', 'Melro', 'Tordo', 'Pica-pau', 'Cisne',
+                        'Golfinho', 'Baleia', 'Foca', 'Orca', 'Tubarão', 'Raia', 'Polvo', 'Choco',
+                        'Cavalo', 'Burro', 'Mula', 'Touro', 'Vaca', 'Cabra', 'Ovelha', 'Porco',
+                        'Gato', 'Cão', 'Lince', 'Leão', 'Tigre', 'Leopardo', 'Urso', 'Panda'
+                    ]
+                };
+
+                const labelMap = {
+                    music: 'Música',
+                    phrase: 'Frase',
+                    place: 'Lugar',
+                    food: 'Comida',
+                    animal: 'Animal'
+                };
+
+                const clamp = (v) => Math.max(12, Math.min(96, v));
+                const result = [...baseList];
+                const seen = new Set(result.map((x) => x.title.toLowerCase()));
+                const extras = extraTitles[catKey] || [];
+
+                extras.forEach((rawEntry, idx) => {
+                    const isPair = Array.isArray(rawEntry);
+                    const cleanTitle = String(isPair ? rawEntry[0] : rawEntry).trim();
+                    const cleanSub = String(isPair ? rawEntry[1] : labelMap[catKey]).trim();
+                    const key = cleanTitle.toLowerCase();
+                    if (!cleanTitle || seen.has(key)) return;
+                    seen.add(key);
+
+                    const baseItem = baseList[idx % baseList.length];
+                    const shiftA = ((idx * 13) % 29) - 14;
+                    const shiftB = ((idx * 17) % 29) - 14;
+                    const shiftC = ((idx * 19) % 29) - 14;
+                    const shiftD = ((idx * 23) % 29) - 14;
+                    const shiftE = ((idx * 29) % 29) - 14;
+
+                    result.push({
+                        title: cleanTitle,
+                        sub: cleanSub,
+                        why: baseItem.why,
+                        t: {
+                            abertura: clamp(baseItem.t.abertura + shiftA),
+                            empatia: clamp(baseItem.t.empatia + shiftB),
+                            energia: clamp(baseItem.t.energia + shiftC),
+                            estrutura: clamp(baseItem.t.estrutura + shiftD),
+                            assertividade: clamp(baseItem.t.assertividade + shiftE)
+                        }
+                    });
+                });
+
+                return result;
+            }
+
+            const SE_FOSSES = {
+                music: expandSeCategory('music', SE_BASE_ITEMS.music),
+                phrase: expandSeCategory('phrase', SE_BASE_ITEMS.phrase),
+                place: expandSeCategory('place', SE_BASE_ITEMS.place),
+                food: expandSeCategory('food', SE_BASE_ITEMS.food),
+                animal: expandSeCategory('animal', SE_BASE_ITEMS.animal)
+            };
+
+            const TOTAL_SE_ITEMS = Object.values(SE_FOSSES).reduce((acc, arr) => acc + arr.length, 0);
+
+            /**
+             * 6. ESTADO, PERSISTÊNCIA EM LOCALSTORAGE, ÁUDIO E CONTROLADOR
+             */
+            const state = {
+                selectedLength: 120,
+                length: 120,
+                questions: [],
+                index: 0,
+                answers: {},
+                completed: false,
+                soundEnabled: false,
+                isRevealing: false,
+                navDir: 'next',
+                seTab: 'all',
+                catFilter: 'all',
+                catQuery: '',
+                lastResult: null
+            };
+
+            function loadSavedProgress() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return null;
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || !Array.isArray(parsed.questionIds) || parsed.questionIds.length === 0) return null;
+                    const answeredCount = Object.keys(parsed.answers || {}).length;
+                    if (answeredCount === 0) return null;
+                    return parsed;
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            function saveCurrentProgress() {
+                try {
+                    const answeredCount = Object.keys(state.answers || {}).length;
+                    if (!state.questions.length || answeredCount === 0) {
+                        localStorage.removeItem(STORAGE_KEY);
+                        refreshHomeProgressUI();
+                        return;
+                    }
+                    const payload = {
+                        length: state.length,
+                        questionIds: state.questions.map((q) => q.id),
+                        index: state.index,
+                        answers: state.answers,
+                        completed: Boolean(state.completed),
+                        updatedAt: Date.now()
+                    };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                    refreshHomeProgressUI();
+                } catch (_) {
+                    // Ignora caso localStorage esteja bloqueado
+                }
+            }
+
+            function clearSavedProgress(notify = true) {
+                try {
+                    localStorage.removeItem(STORAGE_KEY);
+                } catch (_) {
+                    // Ignora erro
+                }
+                state.completed = false;
+                refreshHomeProgressUI();
+                if (notify) showBanner('Progresso limpo.');
+            }
+
+            function restartSavedMode() {
+                const saved = loadSavedProgress();
+                const targetLen = saved ? (Number(saved.length) || state.selectedLength) : state.selectedLength;
+                clearSavedProgress(false);
+                startQuiz(targetLen);
+                showBanner(`Modo ${targetLen} perguntas recomeçado do início.`);
+            }
+
+            function refreshHomeProgressUI() {
+                const resumeBtn = document.getElementById('btn-resume-progress');
+                const restartBtn = document.getElementById('btn-restart-progress');
+                const clearBtn = document.getElementById('btn-clear-progress');
+                const badge = document.getElementById('resume-badge');
+                const caption = document.getElementById('saved-progress-caption');
+                const primaryLabel = document.getElementById('btn-primary-start-label');
+                if (!resumeBtn || !clearBtn || !restartBtn) return;
+
+                const saved = loadSavedProgress();
+                if (saved) {
+                    const total = saved.questionIds.length;
+                    const answered = Object.keys(saved.answers).length;
+                    resumeBtn.classList.remove('hidden');
+                    restartBtn.classList.remove('hidden');
+                    clearBtn.classList.remove('hidden');
+                    if (badge) badge.textContent = `${answered}/${total}`;
+                    if (primaryLabel) primaryLabel.textContent = '▶ Novo Teste';
+                    if (caption) {
+                        const statusTxt = saved.completed ? 'Teste concluído' : 'Em curso';
+                        caption.textContent = `${statusTxt}: modo ${saved.length} perguntas (${answered} de ${total} respondidas).`;
+                        caption.classList.remove('hidden');
+                    }
+                } else {
+                    resumeBtn.classList.add('hidden');
+                    restartBtn.classList.add('hidden');
+                    clearBtn.classList.add('hidden');
+                    if (primaryLabel) primaryLabel.textContent = '▶ Começar Teste';
+                    if (caption) caption.classList.add('hidden');
+                }
+            }
+
+            function selectLength(len) {
+                const chosen = [30, 60, 120].includes(Number(len)) ? Number(len) : 120;
+                state.selectedLength = chosen;
+
+                const labels = {
+                    30: 'Selecionado: Rápido: 30 (30 perguntas)',
+                    60: 'Selecionado: Médio: 60 (60 perguntas)',
+                    120: 'Selecionado: Grande — Recomendado: 120 (120 perguntas)'
+                };
+
+                const lbl = document.getElementById('active-length-label');
+                const pill = document.getElementById('home-selected-len-pill');
+                if (lbl) lbl.textContent = labels[chosen];
+                if (pill) pill.textContent = String(chosen);
+
+                [30, 60, 120].forEach((n) => {
+                    const card = document.getElementById(`len-card-${n}`);
+                    if (!card) return;
+                    if (n === chosen) {
+                        card.classList.add('border-2', 'border-[#f43f5e]');
+                    } else {
+                        card.classList.remove('border-2', 'border-[#f43f5e]');
+                    }
+                });
+            }
+
+            let audioCtx = null;
+            function playDiscreteTone(kind, value = 3) {
+                if (!state.soundEnabled) return;
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    if (!audioCtx) audioCtx = new AudioContextClass();
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume().catch(() => {});
+                    }
+
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    if (kind === 'answer') {
+                        const freqMap = { 1: 310, 2: 360, 3: 415, 4: 475, 5: 540 };
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freqMap[Number(value)] || 415, now);
+                        gain.gain.setValueAtTime(0.0008, now);
+                        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.012);
+                        gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.1);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.11);
+                    } else if (kind === 'reveal') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(440, now);
+                        osc.frequency.exponentialRampToValueAtTime(660, now + 0.16);
+                        gain.gain.setValueAtTime(0.0008, now);
+                        gain.gain.exponentialRampToValueAtTime(0.04, now + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.2);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.21);
+                    }
+                } catch (_) {
+                    // Ignora caso o ambiente bloqueie áudio
+                }
+            }
+
+            function updateSoundButtonUI() {
+                const btn = document.getElementById('btn-toggle-sound');
+                const icon = document.getElementById('sound-icon');
+                const label = document.getElementById('sound-label');
+                if (!btn || !icon || !label) return;
+                btn.setAttribute('aria-pressed', String(state.soundEnabled));
+                icon.textContent = state.soundEnabled ? '🔊' : '🔇';
+                label.textContent = state.soundEnabled ? 'Som on' : 'Som off';
+            }
+
+            function showBanner(msg) {
+                const banner = document.getElementById('status-banner');
+                const label = document.getElementById('status-banner-msg');
+                if (!banner || !label) return;
+                label.textContent = msg;
+                banner.classList.remove('hidden');
+                clearTimeout(showBanner._timer);
+                showBanner._timer = setTimeout(() => {
+                    banner.classList.add('hidden');
+                }, 2600);
+            }
+
+            function switchView(viewName) {
+                ['view-home', 'view-suspense', 'view-quiz', 'view-results'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.toggle('hidden', id !== viewName);
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function startQuiz(len) {
+                const chosen = [30, 60, 120].includes(Number(len)) ? Number(len) : state.selectedLength;
+                const maxTier = chosen === 30 ? 1 : (chosen === 60 ? 2 : 3);
+
+                state.selectedLength = chosen;
+                state.length = chosen;
+                state.index = 0;
+                state.answers = {};
+                state.completed = false;
+                state.isRevealing = false;
+                state.navDir = 'next';
+
+                const selected = QUESTIONS.filter((q) => q.tier <= maxTier).slice(0, chosen);
+                const buckets = {};
+                PILLARS.forEach((p) => { buckets[p.id] = []; });
+                selected.forEach((q) => { buckets[q.pillar].push(q); });
+
+                const ordered = [];
+                let keepGoing = true;
+                while (keepGoing) {
+                    keepGoing = false;
+                    PILLARS.forEach((p) => {
+                        if (buckets[p.id].length > 0) {
+                            ordered.push(buckets[p.id].shift());
+                            keepGoing = true;
+                        }
+                    });
+                }
+
+                state.questions = ordered;
+                document.getElementById('quiz-denom').textContent = state.questions.length;
+                switchView('view-quiz');
+                renderQuestion();
+            }
+
+            function resumeSavedProgress() {
+                const saved = loadSavedProgress();
+                if (!saved) {
+                    showBanner('Não existe progresso guardado para continuar.');
+                    return;
+                }
+                const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
+                const restoredQuestions = saved.questionIds.map((id) => byId.get(id)).filter(Boolean);
+                if (!restoredQuestions.length) {
+                    clearSavedProgress(false);
+                    return;
+                }
+
+                state.length = Number(saved.length) || restoredQuestions.length;
+                state.questions = restoredQuestions;
+                state.answers = { ...saved.answers };
+                state.completed = Boolean(saved.completed);
+
+                if (state.completed && Object.keys(state.answers).length >= restoredQuestions.length) {
+                    computeAndRenderResults();
+                    showBanner('Resultado concluído retomado.');
+                    return;
+                }
+
+                let targetIdx = Number(saved.index) || 0;
+                if (targetIdx >= restoredQuestions.length) {
+                    const firstUnanswered = restoredQuestions.findIndex((q) => state.answers[q.id] === undefined);
+                    targetIdx = firstUnanswered >= 0 ? firstUnanswered : restoredQuestions.length - 1;
+                }
+                state.index = Math.max(0, Math.min(restoredQuestions.length - 1, targetIdx));
+                state.isRevealing = false;
+                state.navDir = 'next';
+
+                document.getElementById('quiz-denom').textContent = state.questions.length;
+                switchView('view-quiz');
+                renderQuestion();
+                showBanner(`Progresso continuado na pergunta ${state.index + 1} de ${state.questions.length}.`);
+            }
+
+            function renderQuestion() {
+                const q = state.questions[state.index];
+                if (!q) return;
+
+                const total = state.questions.length;
+                const currentNum = state.index + 1;
+                const pct = Math.round((state.index / total) * 100);
+                const pillar = PILLARS.find((p) => p.id === q.pillar) || PILLARS[0];
+
+                document.getElementById('quiz-num').textContent = currentNum;
+                document.getElementById('quiz-pct').textContent = `${pct}%`;
+                document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+                document.getElementById('quiz-pillar-badge').textContent = `Pilar: ${pillar.label}`;
+                document.getElementById('quiz-context').textContent = q.ctx;
+                document.getElementById('quiz-question').textContent = q.text;
+
+                const saved = state.answers[q.id];
+                const choicesEl = document.getElementById('quiz-choices');
+                choicesEl.innerHTML = SCALE_OPTIONS.map((opt) => {
+                    const active = saved === opt.value;
+                    return `
+                        <button type="button" data-action="answer" data-value="${opt.value}" class="choice-btn w-full px-4 py-3.5 rounded-2xl border ${active ? 'border-[#f43f5e] bg-[#f43f5e]/15 text-white font-extrabold' : 'border-white/12 bg-[#161622]/85 hover:bg-white/10 text-slate-200 font-semibold'} flex items-center justify-between text-left text-sm sm:text-base cursor-pointer">
+                            <span>${opt.label}</span>
+                            <span class="w-6 h-6 rounded-lg ${active ? 'bg-[#f43f5e] text-white' : 'bg-white/10 text-slate-300'} text-xs font-extrabold flex items-center justify-center flex-shrink-0">${opt.short}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                const card = document.getElementById('quiz-card');
+                const animClass = state.navDir === 'prev' ? 'animate-slide-prev' : 'animate-slide-next';
+                card.classList.remove('animate-pop-in', 'animate-slide-next', 'animate-slide-prev');
+                void card.offsetWidth;
+                card.classList.add(animClass);
+
+                document.getElementById('btn-prev-q').disabled = state.index === 0;
+            }
+
+            function triggerChoiceFeedback(btnEl, value) {
+                playDiscreteTone('answer', value);
+
+                const card = document.getElementById('quiz-card');
+                if (card) {
+                    card.classList.remove('card-impulse');
+                    void card.offsetWidth;
+                    card.classList.add('card-impulse');
+                }
+
+                if (btnEl) {
+                    btnEl.classList.add('is-selected-impulse');
+                    const rect = btnEl.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const wave = document.createElement('span');
+                    wave.className = 'ripple-wave';
+                    wave.style.width = `${size}px`;
+                    wave.style.height = `${size}px`;
+                    wave.style.left = `${rect.width / 2 - size / 2}px`;
+                    wave.style.top = `${rect.height / 2 - size / 2}px`;
+                    btnEl.appendChild(wave);
+                    setTimeout(() => wave.remove(), 550);
+                }
+            }
+
+            function answerCurrent(val, triggerEl = null) {
+                if (state.isRevealing) return;
+                const q = state.questions[state.index];
+                if (!q) return;
+
+                const numVal = Number(val);
+                state.answers[q.id] = numVal;
+                state.navDir = 'next';
+
+                if (state.index < state.questions.length - 1) {
+                    state.index += 1;
+                    state.completed = false;
+                    saveCurrentProgress();
+                    let targetBtn = triggerEl;
+                    if (!targetBtn) {
+                        targetBtn = document.querySelector(`#quiz-choices [data-action="answer"][data-value="${numVal}"]`);
+                    }
+                    triggerChoiceFeedback(targetBtn, numVal);
+                    setTimeout(() => {
+                        if (!state.isRevealing) renderQuestion();
+                    }, 150);
+                } else {
+                    state.completed = true;
+                    saveCurrentProgress();
+                    let targetBtn = triggerEl;
+                    if (!targetBtn) {
+                        targetBtn = document.querySelector(`#quiz-choices [data-action="answer"][data-value="${numVal}"]`);
+                    }
+                    triggerChoiceFeedback(targetBtn, numVal);
+                    document.getElementById('quiz-progress-bar').style.width = '100%';
+                    document.getElementById('quiz-pct').textContent = '100%';
+                    runSuspenseThenResults();
+                }
+            }
+
+            function runSuspenseThenResults() {
+                if (state.isRevealing) return;
+                state.isRevealing = true;
+                switchView('view-suspense');
+
+                const steps = [
+                    {
+                        pct: '34%',
+                        title: 'A descodificar os teus padrões...',
+                        sub: 'A ler o ritmo, a clareza e o equilíbrio das tuas respostas.',
+                        active: 1
+                    },
+                    {
+                        pct: '68%',
+                        title: 'A cruzar os 5 pilares...',
+                        sub: 'A comparar com 160 personagens reais e de ficção.',
+                        active: 2
+                    },
+                    {
+                        pct: '100%',
+                        title: 'A revelar o teu espectro...',
+                        sub: 'A preparar o teu perfil, personagens e opções "Se fosses...".',
+                        active: 3
+                    }
+                ];
+
+                const setStep = (st) => {
+                    const t = document.getElementById('suspense-step-title');
+                    const s = document.getElementById('suspense-step-sub');
+                    const b = document.getElementById('suspense-bar');
+                    if (t) t.textContent = st.title;
+                    if (s) s.textContent = st.sub;
+                    if (b) b.style.width = st.pct;
+
+                    [1, 2, 3].forEach((n) => {
+                        const pill = document.getElementById(`suspense-pill-${n}`);
+                        if (!pill) return;
+                        if (n <= st.active) {
+                            pill.className = 'py-2 px-2 rounded-xl bg-[#f59e0b]/15 border border-[#f59e0b]/40 text-amber-200 font-extrabold';
+                        } else {
+                            pill.className = 'py-2 px-2 rounded-xl bg-white/5 border border-transparent text-slate-400 font-bold';
+                        }
+                    });
+                };
+
+                setStep(steps[0]);
+                setTimeout(() => { if (state.isRevealing) setStep(steps[1]); }, 460);
+                setTimeout(() => { if (state.isRevealing) setStep(steps[2]); }, 920);
+                setTimeout(() => {
+                    if (!state.isRevealing) return;
+                    state.isRevealing = false;
+                    playDiscreteTone('reveal');
+                    computeAndRenderResults();
+                }, 1380);
+            }
+
+            function prevQuestion() {
+                if (state.isRevealing) return;
+                if (state.index > 0) {
+                    state.index -= 1;
+                    state.navDir = 'prev';
+                    saveCurrentProgress();
+                    renderQuestion();
+                }
+            }
+
+            function randomFillQuiz() {
+                if (state.isRevealing) return;
+                if (!state.questions || !state.questions.length) {
+                    startQuiz(state.selectedLength);
+                }
+                state.questions.forEach((q) => {
+                    state.answers[q.id] = Math.floor(Math.random() * 5) + 1;
+                });
+                state.index = Math.max(0, state.questions.length - 1);
+                state.completed = true;
+                saveCurrentProgress();
+                runSuspenseThenResults();
+                showBanner('Respostas aleatórias aplicadas — a calcular resultado!');
+            }
+
+            function buildOverallProfile(scores, top1) {
+                const sorted = [...PILLARS].sort((a, b) => scores[b.id] - scores[a.id]);
+                const p1 = sorted[0];
+                const p2 = sorted[1];
+                const p5 = sorted[sorted.length - 1];
+
+                const titleMap = {
+                    abertura: 'Explorador Lúcido do Quotidiano',
+                    empatia: 'Presença Humana e Atenta',
+                    energia: 'Voz Viva em Movimento',
+                    estrutura: 'Construtor de Ritmo e Clareza',
+                    assertividade: 'Iniciativa com Firmeza'
+                };
+
+                const title = titleMap[p1.id] || 'Equilíbrio do Espectro';
+                const summary = `O teu eixo mais marcado é ${p1.label} (${scores[p1.id]}%), apoiado por ${p2.label} (${scores[p2.id]}%). Na prática, isto traduz-se num estilo que se aproxima de ${top1.name} (${top1.compat}% de afinidade) no modo como lidas com escolhas, pessoas e rotinas.`;
+                const deep = `Nos dias mais exigentes, costumas apoiar-te em ${p1.label.toLowerCase()} e ${p2.label.toLowerCase()}, enquanto ${p5.label.toLowerCase()} (${scores[p5.id]}%) aparece de forma mais medida ou seletiva. Este equilíbrio define tanto a tua forma de decidir como os espaços onde te sentes mais à vontade.`;
+                const code = `A${scores.abertura} • E${scores.empatia} • S${scores.energia} • F${scores.estrutura} • R${scores.assertividade}`;
+                return { title, summary, deep, code };
+            }
+
+            function buildResultFromScores(scores, lengthLabel, stdDev, neutralPct, isDemo) {
+                const maxDist = Math.sqrt(5 * 100 * 100);
+                const rankedChars = CHARACTERS.map((c) => {
+                    let sq = 0;
+                    const pillarDiffs = [];
+                    PILLARS.forEach((p) => {
+                        const diff = Math.abs(scores[p.id] - c.target[p.id]);
+                        sq += diff * diff;
+                        pillarDiffs.push({ pillar: p, diff });
+                    });
+                    pillarDiffs.sort((a, b) => a.diff - b.diff);
+                    const closestTwo = pillarDiffs.slice(0, 2).map((item) => item.pillar.label).join(' e ');
+                    const dist = Math.sqrt(sq);
+                    const compat = Math.max(45, Math.min(99, Math.round((1 - dist / (maxDist * 0.72)) * 100)));
+                    return { ...c, compat, dist, closestTwo };
+                }).sort((a, b) => a.dist - b.dist);
+
+                const seResult = {};
+                Object.keys(SE_FOSSES).forEach((catKey, catIdx) => {
+                    const candidates = SE_FOSSES[catKey].map((opt, idx) => {
+                        let diffSum = 0;
+                        PILLARS.forEach((p) => {
+                            diffSum += Math.abs(scores[p.id] - opt.t[p.id]);
+                        });
+                        const avgDiff = diffSum / PILLARS.length;
+                        let score = 100 - avgDiff;
+
+                        if (stdDev < 0.95 && Math.abs(opt.t.estrutura - scores.estrutura) < 15) {
+                            score += 3;
+                        }
+                        if (stdDev >= 1.35 && opt.t.abertura >= 75) {
+                            score += 2.5;
+                        }
+                        if (neutralPct >= 30 && opt.t.empatia >= 70) {
+                            score += 2;
+                        }
+
+                        const tieBreaker = (((scores.abertura * 7 + scores.empatia * 11 + scores.energia * 13 + scores.estrutura * 17 + scores.assertividade * 19 + idx * 3 + catIdx) % 100) / 100) * 0.4;
+                        const compat = Math.max(60, Math.min(98, Math.round(score)));
+                        return { ...opt, compat, rankScore: score + tieBreaker };
+                    }).sort((a, b) => b.rankScore - a.rankScore);
+
+                    seResult[catKey] = {
+                        main: candidates[0],
+                        alternatives: [candidates[1], candidates[2], candidates[3]].filter(Boolean)
+                    };
+                });
+
+                const sortedPillars = [...PILLARS].sort((a, b) => scores[b.id] - scores[a.id]);
+                const topPillar = sortedPillars[0];
+                const lowPillar = sortedPillars[sortedPillars.length - 1];
+
+                const strengthText = `O teu ponto mais marcado é ${topPillar.label} (${scores[topPillar.id]}%), puxando pela tendência de ${scores[topPillar.id] >= 50 ? topPillar.high.toLowerCase() : topPillar.low.toLowerCase()} no dia a dia.`;
+                const watchoutText = `A dimensão com menor expressão foi ${lowPillar.label} (${scores[lowPillar.id]}%). Vale a pena equilibrar sem perder o teu ritmo natural.`;
+                const patternText = stdDev >= 1.25
+                    ? `Respostas com boa amplitude (dispersão ${stdDev.toFixed(2)} e ${neutralPct}% neutras): assumiste posições claras na maior parte das situações.`
+                    : `Respostas mais contidas ou equilibradas (${neutralPct}% neutras): mostras cautela ou adaptação conforme o contexto.`;
+
+                const top1 = rankedChars[0];
+                const profile = buildOverallProfile(scores, top1);
+
+                return {
+                    isDemo,
+                    length: lengthLabel,
+                    scores,
+                    stdDev,
+                    neutralPct,
+                    profile,
+                    top1,
+                    top5: rankedChars.slice(0, 5),
+                    seResult,
+                    reading: { strengthText, watchoutText, patternText }
+                };
+            }
+
+            function renderAndShowResultData(resultObj) {
+                state.lastResult = resultObj;
+                state.seTab = 'all';
+                renderResultsView(state.lastResult);
+                switchView('view-results');
+            }
+
+            function openDemoResult() {
+                const demoScores = {
+                    abertura: 84,
+                    empatia: 78,
+                    energia: 58,
+                    estrutura: 74,
+                    assertividade: 72
+                };
+                const demoResult = buildResultFromScores(demoScores, 120, 1.32, 18, true);
+                renderAndShowResultData(demoResult);
+                showBanner('Exemplo de resultado aberto. Clica em "Calcular o Meu Resultado" para responder.');
+            }
+
+            function computeAndRenderResults() {
+                const scores = {};
+                PILLARS.forEach((p) => {
+                    const qs = state.questions.filter((item) => item.pillar === p.id);
+                    let sum = 0;
+                    const maxAbs = qs.length * 2;
+                    qs.forEach((item) => {
+                        const raw = state.answers[item.id] ?? 3;
+                        const centered = raw - 3;
+                        sum += centered * item.dir;
+                    });
+                    const pct = maxAbs > 0 ? Math.round(((sum + maxAbs) / (2 * maxAbs)) * 100) : 50;
+                    scores[p.id] = Math.max(5, Math.min(95, pct));
+                });
+
+                const vals = state.questions.map((q) => state.answers[q.id] ?? 3);
+                const mean = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length);
+                const variance = vals.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / Math.max(1, vals.length);
+                const stdDev = Math.sqrt(variance);
+                const neutralCount = vals.filter((v) => v === 3).length;
+                const neutralPct = Math.round((neutralCount / Math.max(1, vals.length)) * 100);
+
+                const resultObj = buildResultFromScores(scores, state.length, stdDev, neutralPct, false);
+                renderAndShowResultData(resultObj);
+            }
+
+            function getPillarCommentary(pillar, val) {
+                if (val >= 62) return pillar.highNote;
+                if (val <= 38) return pillar.lowNote;
+                return pillar.midNote;
+            }
+
+            function renderResultsView(res) {
+                const prefix = res.isDemo ? 'Exemplo de Resultado • ' : '';
+                document.getElementById('res-mode-text').textContent = `${prefix}Modo ${res.length === 120 ? 'Grande — Recomendado: 120' : res.length} perguntas • ${CHARACTERS.length} personagens avaliados`;
+
+                document.getElementById('res-profile-code').textContent = res.profile.code;
+                document.getElementById('res-profile-title').textContent = res.profile.title;
+                document.getElementById('res-profile-summary').textContent = res.profile.summary;
+                document.getElementById('res-profile-deep').textContent = res.profile.deep;
+
+                document.getElementById('res-hero-portrait').innerHTML = renderImageTag(getCharacterImageSrc(res.top1), res.top1.name);
+                document.getElementById('res-hero-compat').textContent = `${res.top1.compat}% compatível`;
+                document.getElementById('res-hero-meta').textContent = `${res.top1.type === 'real' ? 'Pessoa Real' : 'Ficção'} • ${res.top1.domain}`;
+                document.getElementById('res-hero-name').textContent = res.top1.name;
+                document.getElementById('res-hero-tag').textContent = res.top1.tag;
+                document.getElementById('res-hero-desc').textContent = res.top1.desc;
+                document.getElementById('res-hero-match-reason').textContent = `Maior proximidade em ${res.top1.closestTwo}, refletindo um ritmo quotidiano alinhado com este perfil.`;
+                document.getElementById('res-hero-traits').innerHTML = res.top1.traits.map((tr) => `
+                    <span class="px-2.5 py-1 rounded-full bg-[#f59e0b]/15 border border-[#f59e0b]/35 text-amber-200 text-xs font-bold">${tr}</span>
+                `).join('');
+
+                document.getElementById('res-top5').innerHTML = res.top5.map((c, idx) => `
+                    <button type="button" data-action="open-detail" data-char-id="${c.id}" class="interactive-card rounded-2xl border border-white/12 bg-[#161622]/75 p-3.5 text-center flex flex-col items-center cursor-pointer">
+                        <span class="text-[11px] font-extrabold text-cyan-300 mb-1.5">#${idx + 1} • ${c.compat}%</span>
+                        <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/15 mb-2 bg-[#101018] flex items-center justify-center">
+                            ${renderImageTag(getCharacterImageSrc(c), c.name)}
+                        </div>
+                        <p class="font-bold text-xs sm:text-sm text-white leading-tight">${c.name}</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${c.domain}</p>
+                    </button>
+                `).join('');
+
+                document.getElementById('res-se-total-badge').textContent = `${TOTAL_SE_ITEMS} opções em 5 categorias`;
+                document.getElementById('res-pattern-note').textContent = `Calculado a partir dos teus 5 pilares e do padrão de resposta (${res.neutralPct}% neutras, dispersão ${res.stdDev.toFixed(2)}).`;
+
+                updateSeTabsUI();
+                renderSeCards(res.seResult);
+
+                document.getElementById('res-pillars').innerHTML = PILLARS.map((p) => {
+                    const val = res.scores[p.id];
+                    const comment = getPillarCommentary(p, val);
+                    return `
+                        <div class="space-y-1.5 p-3.5 rounded-2xl bg-[#161622]/75 border border-white/10">
+                            <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+                                <span class="text-white">${p.label}</span>
+                                <span class="font-extrabold" style="color:${p.color}">${val}%</span>
+                            </div>
+                            <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+                                <div class="pillar-fill h-full rounded-full" style="width:${val}%; background:${p.color}"></div>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span>${p.low}</span>
+                                <span>${p.high}</span>
+                            </div>
+                            <p class="text-xs text-slate-300 pt-0.5">${comment}</p>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('read-strength').textContent = res.reading.strengthText;
+                document.getElementById('read-watchout').textContent = res.reading.watchoutText;
+                document.getElementById('read-pattern').textContent = res.reading.patternText;
+            }
+
+            function updateSeTabsUI() {
+                document.querySelectorAll('.se-tab').forEach((btn) => {
+                    const active = btn.dataset.tab === state.seTab;
+                    btn.className = `se-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm ${active ? 'font-extrabold bg-[#f43f5e] text-white' : 'font-bold bg-[#161622] hover:bg-white/15 border border-white/15 text-slate-200'} cursor-pointer`;
+                });
+            }
+
+            function renderSeCards(seResult) {
+                const defs = [
+                    { key: 'music', emoji: '🎵', catLabel: 'Música' },
+                    { key: 'phrase', emoji: '💬', catLabel: 'Frase' },
+                    { key: 'place', emoji: '📍', catLabel: 'Lugar' },
+                    { key: 'food', emoji: '🍽️', catLabel: 'Comida' },
+                    { key: 'animal', emoji: '🐾', catLabel: 'Animal' }
+                ];
+
+                const visible = state.seTab === 'all' ? defs : defs.filter((d) => d.key === state.seTab);
+                const grid = document.getElementById('res-se-grid');
+                grid.className = visible.length === 1 ? 'grid grid-cols-1 gap-4' : 'grid grid-cols-1 md:grid-cols-2 gap-4';
+
+                grid.innerHTML = visible.map((d, idx) => {
+                    const pack = seResult[d.key];
+                    const main = pack.main;
+                    const seImgSrc = d.key === 'phrase' ? '' : getSeImageSrc(d.key, main);
+                    const alts = pack.alternatives.map((a) => `${a.title} (${a.compat}%)`).join(' • ');
+                    return `
+                        <div class="rounded-2xl border border-white/12 bg-[#161622]/75 p-5 flex flex-col justify-between gap-3 animate-stagger-up" style="animation-delay:${idx * 60}ms;">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-extrabold text-cyan-300">${d.emoji} ${d.catLabel}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white text-[11px] font-extrabold">${main.compat}%</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    ${seImgSrc ? `<div class="w-12 h-12 rounded-xl overflow-hidden border border-white/15 bg-[#101018] flex-shrink-0 flex items-center justify-center">${renderImageTag(seImgSrc, main.title)}</div>` : ''}
+                                    <div class="min-w-0">
+                                        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">${main.title}</h3>
+                                        <p class="text-xs font-semibold text-slate-400">${main.sub}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${main.why}</p>
+                            <p class="text-[11px] text-slate-400 pt-2 border-t border-white/10">
+                                <strong class="text-slate-200">Próximos:</strong> ${alts}
+                            </p>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function openCatalog() {
+                const modal = document.getElementById('modal-catalog');
+                if (modal) modal.classList.remove('hidden');
+                renderCatalog();
+            }
+
+            function closeCatalog() {
+                const modal = document.getElementById('modal-catalog');
+                if (modal) modal.classList.add('hidden');
+            }
+
+            function renderCatalog() {
+                const grid = document.getElementById('cat-grid');
+                if (!grid) return;
+
+                const q = state.catQuery.trim().toLowerCase();
+                const list = CHARACTERS.filter((c) => {
+                    const okType = state.catFilter === 'all' || c.type === state.catFilter;
+                    const okText = !q ||
+                        c.name.toLowerCase().includes(q) ||
+                        c.domain.toLowerCase().includes(q) ||
+                        c.tag.toLowerCase().includes(q) ||
+                        c.traits.join(' ').toLowerCase().includes(q);
+                    return okType && okText;
+                });
+
+                if (list.length === 0) {
+                    grid.innerHTML = `<p class="col-span-full text-center text-sm text-slate-400 py-8">Nenhum personagem encontrado com esse filtro.</p>`;
+                    return;
+                }
+
+                grid.innerHTML = list.map((c) => `
+                    <div data-action="open-detail" data-char-id="${c.id}" class="interactive-card rounded-2xl border border-white/12 bg-[#161622]/75 p-4 flex items-start gap-3.5 cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/15 flex-shrink-0 bg-[#101018] flex items-center justify-center">
+                            ${renderImageTag(getCharacterImageSrc(c), c.name)}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-0.5">
+                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${c.type === 'real' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[#8b5cf6]/20 text-violet-200'}">
+                                    ${c.type === 'real' ? 'Real' : 'Ficção'}
+                                </span>
+                                <span class="text-[11px] text-slate-400 truncate">${c.domain}</span>
+                            </div>
+                            <h4 class="font-serif font-bold text-base text-white truncate">${c.name}</h4>
+                            <p class="text-xs text-slate-300 line-clamp-2 mt-0.5">${c.tag}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function openDetail(charId) {
+                const c = CHARACTERS.find((item) => item.id === charId);
+                if (!c) return;
+
+                let compatHtml = '';
+                if (state.lastResult) {
+                    const maxDist = Math.sqrt(5 * 100 * 100);
+                    let sq = 0;
+                    PILLARS.forEach((p) => {
+                        const d = state.lastResult.scores[p.id] - c.target[p.id];
+                        sq += d * d;
+                    });
+                    const pct = Math.max(45, Math.min(99, Math.round((1 - Math.sqrt(sq) / (maxDist * 0.72)) * 100)));
+                    compatHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 text-xs font-extrabold">${pct}% compatível</span>`;
+                }
+
+                document.getElementById('detail-body').innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden border border-white/15 flex-shrink-0 bg-[#161622] flex items-center justify-center">
+                            ${renderImageTag(getCharacterImageSrc(c), c.name)}
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${c.type === 'real' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[#8b5cf6]/20 text-violet-200'}">
+                                    ${c.type === 'real' ? 'Real' : 'Ficção'}
+                                </span>
+                                <span class="text-xs text-slate-400 font-semibold">${c.domain}</span>
+                                ${compatHtml}
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-white">${c.name}</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm font-bold text-[#fb7185]">${c.tag}</p>
+                    <p class="text-sm text-slate-300 leading-relaxed">${c.desc}</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${c.traits.map((tr) => `<span class="px-2.5 py-0.5 rounded-full bg-[#f59e0b]/15 border border-[#f59e0b]/35 text-amber-200 text-xs font-bold">${tr}</span>`).join('')}
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5 text-center pt-1">
+                        ${PILLARS.map((p) => `
+                            <div class="p-2 rounded-xl bg-[#161622] border border-white/10">
+                                <div class="text-[10px] font-bold text-slate-400 truncate">${p.label.split(' ')[0]}</div>
+                                <div class="text-xs font-extrabold text-white mt-0.5">${c.target[p.id]}%</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+                document.getElementById('modal-detail').classList.remove('hidden');
+            }
+
+            function closeDetail() {
+                const modal = document.getElementById('modal-detail');
+                if (modal) modal.classList.add('hidden');
+            }
+
+            function copyFullSummary() {
+                if (!state.lastResult) {
+                    showBanner('Conclui um teste primeiro para copiar o resumo.');
+                    return;
+                }
+                const r = state.lastResult;
+                const text = [
+                    `PSICO-ESPECTRO XL (${r.length} perguntas)`,
+                    `Perfil: ${r.profile.title}`,
+                    `Personagem #1: ${r.top1.name} (${r.top1.compat}% compatível) — ${r.top1.domain}`,
+                    `5 Pilares: Abertura ${r.scores.abertura}% | Empatia ${r.scores.empatia}% | Energia ${r.scores.energia}% | Estrutura ${r.scores.estrutura}% | Assertividade ${r.scores.assertividade}%`,
+                    `Se fosses...`,
+                    `- Música: ${r.seResult.music.main.title} (${r.seResult.music.main.compat}%)`,
+                    `- Frase: ${r.seResult.phrase.main.title} (${r.seResult.phrase.main.compat}%)`,
+                    `- Lugar: ${r.seResult.place.main.title} (${r.seResult.place.main.compat}%)`,
+                    `- Comida: ${r.seResult.food.main.title} (${r.seResult.food.main.compat}%)`,
+                    `- Animal: ${r.seResult.animal.main.title} (${r.seResult.animal.main.compat}%)`
+                ].join('\n');
+
+                let copied = false;
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    copied = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                } catch (_) {
+                    copied = false;
+                }
+
+                if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        showBanner('Resumo completo copiado!');
+                    }).catch(() => {
+                        showBanner('Resumo preparado.');
+                    });
+                    return;
+                }
+
+                const btn = document.getElementById('btn-copy-summary');
+                if (btn) {
+                    const prev = btn.textContent;
+                    btn.textContent = copied ? '✓ Resumo Copiado!' : 'Copiado';
+                    setTimeout(() => { btn.textContent = prev; }, 2000);
+                }
+                showBanner(copied ? 'Resumo completo copiado!' : 'Resumo preparado.');
+            }
+
+            function bindGlobalEvents() {
+                document.addEventListener('click', (e) => {
+                    const trigger = e.target.closest('[data-action]');
+                    if (!trigger) return;
+
+                    const action = trigger.dataset.action;
+                    if (action === 'go-home') {
+                        state.isRevealing = false;
+                        refreshHomeProgressUI();
+                        switchView('view-home');
+                    } else if (action === 'toggle-sound') {
+                        state.soundEnabled = !state.soundEnabled;
+                        updateSoundButtonUI();
+                        if (state.soundEnabled) playDiscreteTone('answer', 4);
+                        showBanner(state.soundEnabled ? 'Som discreto ativado.' : 'Som desativado.');
+                    } else if (action === 'select-length') {
+                        selectLength(trigger.dataset.length);
+                    } else if (action === 'start-selected') {
+                        startQuiz(state.selectedLength);
+                    } else if (action === 'preview-demo-result') {
+                        openDemoResult();
+                    } else if (action === 'start-quiz') {
+                        e.stopPropagation();
+                        startQuiz(trigger.dataset.length);
+                    } else if (action === 'resume-progress') {
+                        resumeSavedProgress();
+                    } else if (action === 'restart-saved-mode') {
+                        restartSavedMode();
+                    } else if (action === 'clear-progress') {
+                        clearSavedProgress(true);
+                    } else if (action === 'answer') {
+                        answerCurrent(trigger.dataset.value, trigger);
+                    } else if (action === 'prev-question') {
+                        prevQuestion();
+                    } else if (action === 'random-fill') {
+                        randomFillQuiz();
+                    } else if (action === 'se-tab') {
+                        state.seTab = trigger.dataset.tab || 'all';
+                        updateSeTabsUI();
+                        if (state.lastResult) renderSeCards(state.lastResult.seResult);
+                    } else if (action === 'open-catalog') {
+                        openCatalog();
+                    } else if (action === 'close-catalog') {
+                        closeCatalog();
+                    } else if (action === 'cat-filter') {
+                        state.catFilter = trigger.dataset.filter || 'all';
+                        document.querySelectorAll('.cat-filter-btn').forEach((btn) => {
+                            const active = btn.dataset.filter === state.catFilter;
+                            btn.className = `cat-filter-btn px-3.5 py-2 rounded-xl text-xs ${active ? 'font-extrabold bg-[#f43f5e] text-white' : 'font-bold bg-[#161622] hover:bg-white/15 text-slate-200'} cursor-pointer`;
+                        });
+                        renderCatalog();
+                    } else if (action === 'open-detail') {
+                        openDetail(trigger.dataset.charId);
+                    } else if (action === 'close-detail') {
+                        closeDetail();
+                    } else if (action === 'copy-summary') {
+                        copyFullSummary();
+                    }
+                });
+
+                const searchInput = document.getElementById('cat-search');
+                if (searchInput) {
+                    searchInput.addEventListener('input', (e) => {
+                        state.catQuery = e.target.value || '';
+                        renderCatalog();
+                    });
+                }
+
+                ['modal-catalog', 'modal-detail'].forEach((modalId) => {
+                    const modalEl = document.getElementById(modalId);
+                    if (modalEl) {
+                        modalEl.addEventListener('click', (e) => {
+                            if (e.target === modalEl) {
+                                modalEl.classList.add('hidden');
+                            }
+                        });
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        closeDetail();
+                        closeCatalog();
+                        return;
+                    }
+                    const quizSection = document.getElementById('view-quiz');
+                    if (!quizSection || quizSection.classList.contains('hidden')) return;
+
+                    if (['1', '2', '3', '4', '5'].includes(e.key)) {
+                        answerCurrent(Number(e.key));
+                    } else if (e.key === 'ArrowLeft') {
+                        prevQuestion();
+                    } else if (e.key === 'ArrowRight') {
+                        if (!state.isRevealing && state.index < state.questions.length - 1 && state.answers[state.questions[state.index]?.id] !== undefined) {
+                            state.index += 1;
+                            state.navDir = 'next';
+                            saveCurrentProgress();
+                            renderQuestion();
+                        }
+                    }
+                });
+            }
+
+            function init() {
+                const total = CHARACTERS.length;
+                const realCount = CHARACTERS.filter((c) => c.type === 'real').length;
+                const fictionCount = CHARACTERS.filter((c) => c.type === 'fiction').length;
+
+                document.getElementById('hdr-char-total').textContent = total;
+                document.getElementById('hdr-char-badge').textContent = total;
+                document.getElementById('hdr-se-total').textContent = TOTAL_SE_ITEMS;
+                document.getElementById('home-se-count').textContent = TOTAL_SE_ITEMS;
+                document.getElementById('cat-count-title').textContent = total;
+                document.getElementById('cnt-all').textContent = total;
+                document.getElementById('cnt-real').textContent = realCount;
+                document.getElementById('cnt-fiction').textContent = fictionCount;
+
+                const sampleChars = [CHARACTERS[0], CHARACTERS[1], CHARACTERS[2], CHARACTERS[16]];
+                document.getElementById('home-avatars').innerHTML = sampleChars.map((c) => `
+                    <div class="w-10 h-10 rounded-2xl overflow-hidden border-2 border-[#07070b] bg-[#161622] flex items-center justify-center">
+                        ${renderImageTag(getCharacterImageSrc(c), c.name)}
+                    </div>
+                `).join('');
+
+                selectLength(120);
+                refreshHomeProgressUI();
+                updateSoundButtonUI();
+                bindGlobalEvents();
+                renderCatalog();
+
+                subscribeMedia(() => {
+                    renderCatalog();
+                    if (state.lastResult) {
+                        document.getElementById('res-hero-portrait').innerHTML = renderImageTag(getCharacterImageSrc(state.lastResult.top1), state.lastResult.top1.name);
+                        document.getElementById('res-top5').innerHTML = state.lastResult.top5.map((c, idx) => `
+                            <button type="button" data-action="open-detail" data-char-id="${c.id}" class="interactive-card rounded-2xl border border-white/12 bg-[#161622]/75 p-3.5 text-center flex flex-col items-center cursor-pointer">
+                                <span class="text-[11px] font-extrabold text-cyan-300 mb-1.5">#${idx + 1} • ${c.compat}%</span>
+                                <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/15 mb-2 bg-[#101018] flex items-center justify-center">
+                                    ${renderImageTag(getCharacterImageSrc(c), c.name)}
+                                </div>
+                                <p class="font-bold text-xs sm:text-sm text-white leading-tight">${c.name}</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${c.domain}</p>
+                            </button>
+                        `).join('');
+                        renderSeCards(state.lastResult.seResult);
+                    }
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
